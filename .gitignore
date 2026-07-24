@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+logs/
+*.log
+.secret_key
+$null
+.env
+.DS_Store
+Thumbs.db

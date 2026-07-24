@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<!-- 强制缓存破坏：检测到新版本时自动刷新页面 -->
+<script>
+(function(){
+  var v='20260724-permanent-login';
+
+
+
+  var stored='';
+  try{stored=localStorage.getItem('erp_html_version')||'';}catch(e){}
+  if(stored!==v){
+    try{localStorage.setItem('erp_html_version',v);}catch(e){}
+    // 无论当前 URL 是否已有 _v，只要版本变化就强制刷新到新的时间戳，避免旧 _v 缓存
+    var url=location.protocol+'//'+location.host+location.pathname+'?_v='+Date.now()+location.hash;
+    location.replace(url);
+  }
+})();
+</script>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23667eea'/><text x='16' y='22' text-anchor='middle' font-size='18' fill='white'>S</text></svg>">
+<title>森哲ERP - 全托管新品追踪系统</title>
+<style>
+/* ===== CSS 变量：统一主题色系 ===== */
+:root{
+  --brand:#667eea;--brand-dark:#5a6fd6;--brand2:#764ba2;
+  --brand-grad:linear-gradient(135deg,#667eea,#764ba2);
+  --bg:#f0f2f5;--bg-grad:linear-gradient(180deg,#f0f2f5 0%,#e8eaf6 100%);
+  --card-bg:#fff;--card-shadow:0 2px 12px rgba(0,0,0,.06);--card-shadow-hover:0 8px 28px rgba(0,0,0,.1);
+  --text:#333;--text-light:#999;--text-dark:#1a1a2e;
+  --border:#e8e8e8;--border-light:#f0f0f0;
+  --radius:12px;--radius-sm:8px;--radius-lg:16px;
+  --success:#2f9e44;--danger:#e03131;--warning:#f59f00;--info:#1971c2;
+  --sidebar-bg:linear-gradient(180deg,#1a1a2e,#13152b);
+  --sidebar-shadow:2px 0 16px rgba(0,0,0,.18);
+  --transition:.2s cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Microsoft YaHei','PingFang SC',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* 登录：固定铺满视口，防止滚动露出底部空白 */
+.login-page{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#667eea 0%,#764ba2 50%,#5b3f9e 100%);background-size:200% 200%;animation:loginGradient 8s ease infinite}
+@keyframes loginGradient{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.login-box{width:400px;background:#fff;border-radius:20px;padding:48px 40px;box-shadow:0 24px 64px rgba(0,0,0,.2),0 4px 16px rgba(0,0,0,.1)}
+.login-box h1{text-align:center;font-size:26px;margin-bottom:6px;color:#1a1a2e}
+.login-box .sub{text-align:center;color:#999;font-size:13px;margin-bottom:32px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:13px;color:#555;margin-bottom:6px;font-weight:500}
+.form-group input{width:100%;padding:10px 14px;border:1.5px solid #e0e0e0;border-radius:10px;font-size:14px;outline:none;transition:var(--transition);background:#fafbfc}
+.form-group input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(102,126,234,.12);background:#fff}
+.btn{display:inline-block;padding:10px 24px;border:none;border-radius:10px;font-size:14px;cursor:pointer;transition:var(--transition);font-weight:500;position:relative;overflow:hidden}
+.btn-primary{background:var(--brand-grad);color:#fff;width:100%;padding:12px;box-shadow:0 4px 14px rgba(102,126,234,.35)}
+.btn-primary:hover{background:linear-gradient(135deg,#5a6fd6,#6a4199);transform:translateY(-1px);box-shadow:0 6px 20px rgba(102,126,234,.45)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-success{background:var(--success);color:#fff;box-shadow:0 2px 8px rgba(47,158,68,.25)}
+.btn-success:hover{background:#2b8a3e;transform:translateY(-1px);box-shadow:0 4px 12px rgba(47,158,68,.35)}
+.btn-danger{background:var(--danger);color:#fff;box-shadow:0 2px 8px rgba(224,49,49,.25)}
+.btn-danger:hover{background:#c92a2a;transform:translateY(-1px);box-shadow:0 4px 12px rgba(224,49,49,.35)}
+.btn-outline{border:1.5px solid #d9d9d9;background:#fff;color:#555}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand);background:#f5f7ff}
+/* 布局 */
+.app{display:flex;height:100vh}
+.sidebar{width:220px;background:var(--sidebar-bg);color:#fff;flex-shrink:0;display:flex;flex-direction:column;box-shadow:var(--sidebar-shadow);z-index:10}
+.side-h{padding:20px 18px 18px;font-size:17px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:10px;letter-spacing:.3px}
+.side-h .logo{width:36px;height:36px;background:var(--brand-grad);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(102,126,234,.4)}
+.nav{padding:14px 12px;flex:1;overflow-y:auto}
+.nav-section-label{padding:8px 14px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1px;user-select:none}
+.nav-section{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.nav a{display:flex;align-items:center;gap:11px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,.62);text-decoration:none;cursor:pointer;border-radius:8px;transition:var(--transition);position:relative;overflow:hidden}
+.nav a .icon{width:20px;display:inline-flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:transform .2s}
+.nav a:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(3px)}
+.nav a:hover .icon{transform:scale(1.15)}
+.nav a.active{background:linear-gradient(90deg,rgba(102,126,234,.25),rgba(118,75,162,.2));color:#fff;box-shadow:0 2px 10px rgba(102,126,234,.25);font-weight:600}
+.nav a.active::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3px;background:var(--brand-grad);border-radius:0 3px 3px 0;box-shadow:0 0 8px rgba(102,126,234,.5)}
+.admin-section{background:rgba(102,126,234,.05);border:1px solid rgba(102,126,234,.12);border-radius:10px;padding:6px 4px;margin-top:6px}
+.admin-section .nav-section-label{color:rgba(102,126,234,.8)}
+/* 底部账号管理 */
+.side-f{padding:16px;border-top:1px solid rgba(255,255,255,.08);background:rgba(0,0,0,.14)}
+.side-f .user-row{display:flex;flex-direction:column;gap:12px}
+.side-f .profile{display:flex;align-items:flex-start;gap:12px;min-width:0}
+.side-f .avatar{width:44px;height:44px;border-radius:50%;background:var(--brand-grad);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 14px rgba(102,126,234,.4);flex-shrink:0;cursor:pointer;position:relative;overflow:hidden;transition:var(--transition)}
+.side-f .avatar:hover{transform:scale(1.05)}
+.side-f .avatar::after{content:'📷';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;background:rgba(0,0,0,.5);color:#fff;opacity:0;transition:opacity .18s}
+.side-f .avatar:hover::after{opacity:1}
+.side-f .avatar img{position:relative;z-index:1}
+.side-f .avatar img+span{display:none}
+.side-f .profile-info{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1;padding-top:2px}
+.side-f .user-name{color:#fff;font-weight:700;font-size:14px;line-height:1.3;word-break:break-word;display:flex;align-items:center;gap:6px}
+.side-f .edit-name-btn{font-size:11px;cursor:pointer;opacity:.55;transition:all .18s;padding:2px;border-radius:4px}
+.side-f .edit-name-btn:hover{opacity:1;background:rgba(255,255,255,.14);transform:scale(1.1)}
+.side-f .user-role{font-size:11px;color:rgba(255,255,255,.6);display:flex;align-items:center;gap:6px}
+.side-f .user-role::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#2e7d32}
+.side-f .user-role.admin::before{background:#f59e0b}
+.side-f .user-id{font-size:10px;color:rgba(255,255,255,.35);font-family:Consolas,monospace}
+.side-f .actions{display:flex;align-items:center;gap:8px}
+.side-f .icon-btn{flex:1;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px;color:rgba(255,255,255,.65);text-decoration:none;font-size:11px;background:rgba(255,255,255,.06);transition:var(--transition);position:relative}
+.side-f .icon-btn:hover{background:rgba(255,255,255,.14);color:#fff;transform:translateY(-2px)}
+.side-f .icon-btn:active{transform:scale(.98)}
+.side-f .icon-btn[data-tip]::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%) scale(.9);background:rgba(0,0,0,.8);color:#fff;font-size:10px;padding:4px 8px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:all .18s}
+.side-f .icon-btn[data-tip]:hover::after{opacity:1;transform:translateX(-50%) scale(1)}
+.side-f .meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+.side-f .meta .ver{font-size:10px;color:rgba(255,255,255,.28);font-family:Consolas,monospace}
+.side-f .meta .ver::before{content:'v ';opacity:.7}
+.role-select,.status-select{padding:4px 8px;border-radius:6px;border:1.5px solid #e0e0e0;background:#fff;font-size:12px;cursor:pointer;outline:none;transition:var(--transition)}
+.role-select:hover,.status-select:hover{border-color:var(--brand)}
+.role-select:focus,.status-select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(102,126,234,.1)}
+.status-select option[value="0"]{color:#e74c3c}
+.role-select:disabled,.status-select:disabled{opacity:.6;cursor:not-allowed}
+table td .role-select,table td .status-select{min-width:72px}
+.btn-icon-delete{width:28px;height:28px;border-radius:6px;border:none;background:transparent;color:#e74c3c;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center}
+.btn-icon-delete:hover:not(:disabled){background:#ffe0e0;transform:scale(1.05)}
+.btn-icon-delete:disabled{opacity:.4;cursor:not-allowed}
+table td .btn-sm{padding:5px 10px;font-size:12px;display:inline-flex;align-items:center;gap:4px}
+table td .btn-sm span:first-child{font-size:13px}
+table td .btn-sm:disabled{opacity:.45;cursor:not-allowed}
+.page-h h2{margin:0;font-size:20px}
+.page-h .page-sub{width:100%}
+.main{flex:1;padding:20px 24px 0;background:var(--bg-grad);display:flex;flex-direction:column;overflow:hidden}
+/* 工作台激活时：锁定视口高度，彻底禁止下拉滚动 */
+.app.dashboard-active{height:100vh;overflow:hidden}
+.app.dashboard-active .sidebar{height:100vh;min-height:0}
+.app.dashboard-active .main{flex:1;min-height:0;overflow:hidden;align-self:auto;height:auto;background:#f0f2f5}
+/* 页面统一滚动容器：撑满主区域，由各页面自行处理内部滚动 */
+.page-wrapper{flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto}
+/* 工作台容器：填满主区域，禁止自身滚动，由内部区域处理溢出 */
+.page-wrapper.page-dashboard{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:12px}
+/* 工作台内容：flex 填满可用高度，短内容撑满无空白，长内容内部滚动 */
+.dashboard-page{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.dashboard-page .card.recent-updates{flex:1 1 auto;display:flex;flex-direction:column;min-height:160px;overflow:hidden;margin-bottom:0}
+.dashboard-page .recent-updates-body{flex:1;min-height:0;overflow-y:auto}
+.dashboard-page .card.recent-updates table{width:100%}
+.stat-grid.three-cols{grid-auto-rows:1fr;align-items:stretch;flex:1.5 1 0;min-height:0}
+.stat-grid.three-cols>.card{display:flex;flex-direction:column;height:100%;min-height:0}
+.stat-grid.three-cols .chart-box{flex:1 1 auto;height:auto!important;min-height:200px}
+
+/* 产品管理：按内容高度显示，避免底部大片空白 */
+/* 产品管理：表格卡片填满视口，表格自身滚动 */
+.products-page{flex:1;display:flex;flex-direction:column;min-height:0}
+.products-page .card.table-card{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;margin-bottom:0}
+.products-page #productTable{flex:1;overflow-y:auto;min-height:0}
+.products-page #productTable table{width:100%;display:table;table-layout:auto}
+.products-page #productTable tr{height:48px}
+.products-page .pagination{flex:0 0 auto;padding-top:10px}
+/* 表格页面通用：卡片填满视口，表格内部滚动 */
+.table-page{flex:1;display:flex;flex-direction:column;min-height:0}
+.table-page .card.table-card{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;margin-bottom:0}
+.table-page .table-scroll-body{flex:1;overflow-y:auto;min-height:0}
+.page-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.page-h h2{font-size:20px}
+/* 卡片 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+.stat-card{background:var(--card-bg);border-radius:var(--radius);padding:18px;box-shadow:var(--card-shadow);transition:var(--transition)}
+.stat-card .n{font-size:26px;font-weight:700;color:var(--text-dark)}
+.stat-card .l{font-size:12px;color:var(--text-light);margin-top:4px}
+/* 工作台紧凑模式 */
+.dashboard-page .stats{gap:10px;margin-bottom:12px;flex:0 0 auto}
+.dashboard-page .stat-card{padding:12px 14px;display:flex;align-items:center;gap:12px;transition:var(--transition);border:1px solid transparent}
+.dashboard-page .stat-card:hover{transform:translateY(-3px);box-shadow:var(--card-shadow-hover);border-color:rgba(102,126,234,.15)}
+.dashboard-page .stat-card .ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:0 0 auto;transition:transform .2s}
+.dashboard-page .stat-card:hover .ic{transform:scale(1.1)}
+.dashboard-page .stat-card .n{font-size:22px;line-height:1}
+.dashboard-page .stat-card .l{font-size:11px;margin-top:4px}
+.dashboard-page .card{padding:12px 14px;margin-bottom:12px}
+.dashboard-page .card h3{font-size:13px;margin-bottom:8px;padding-bottom:6px}
+.dashboard-page .page-h{margin-bottom:12px;flex:0 0 auto}
+.dashboard-page .page-h h2{font-size:18px}
+.card{background:var(--card-bg);border-radius:var(--radius);padding:16px;box-shadow:var(--card-shadow);margin-bottom:16px;transition:box-shadow var(--transition)}
+.card h3{font-size:15px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border-light)}
+/* 看板：按内容高度显示 */
+.kanban-page{flex:1;display:flex;flex-direction:column;min-height:0}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));grid-auto-rows:min-content;gap:14px;overflow-x:visible;min-width:auto;padding-bottom:12px;align-items:start;min-height:0}
+.kcol{background:var(--card-bg);border-radius:var(--radius);padding:16px;overflow:hidden;box-shadow:var(--card-shadow);border-top:4px solid var(--brand);display:flex;flex-direction:column;transition:var(--transition);min-height:0}
+.kcol:hover{box-shadow:var(--card-shadow-hover)}
+.kcol-body{flex:1;overflow-y:auto;min-height:0}
+.kcol:nth-child(1){border-top-color:#667eea}
+.kcol:nth-child(2){border-top-color:#f59f00}
+.kcol:nth-child(3){border-top-color:#2f9e44}
+.kcol:nth-child(4){border-top-color:#15aabf}
+.kcol:nth-child(5){border-top-color:#e64980}
+.kcol:nth-child(6){border-top-color:#7950f2}
+.kcol-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border-light);position:sticky;top:0;background:var(--card-bg);z-index:2;padding-top:2px;gap:8px}
+.kcol-h .t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--text-dark);min-width:0}
+.kcol-h .i{width:22px;height:22px;border-radius:6px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--brand);flex-shrink:0}
+.kcol-h .c{font-size:11px;background:var(--text-dark);color:#fff;padding:3px 9px;border-radius:20px;font-weight:600;min-width:24px;text-align:center;flex-shrink:0}
+.kcol-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#c0c4cc;padding:24px 12px;border:2px dashed var(--border);border-radius:10px;text-align:center;font-size:12px;margin-top:4px}
+.kcol-empty svg{font-size:28px;margin-bottom:8px;opacity:.5}
+.kcard{background:var(--card-bg);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;cursor:pointer;border:1px solid var(--border-light);font-size:12px;transition:var(--transition);position:relative;overflow:hidden;flex-shrink:0}
+.kcard:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.1);border-color:#d0d0d0}
+.kcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:#667eea}
+.kcol:nth-child(1) .kcard::before{background:#667eea}
+.kcol:nth-child(2) .kcard::before{background:#f59f00}
+.kcol:nth-child(3) .kcard::before{background:#2f9e44}
+.kcol:nth-child(4) .kcard::before{background:#15aabf}
+.kcol:nth-child(5) .kcard::before{background:#e64980}
+.kcol:nth-child(6) .kcard::before{background:#7950f2}
+.kcard .head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.kcard .icon{width:64px;height:64px;border-radius:10px;background:#f8f9ff;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.kcard .sku{color:#667eea;font-weight:600;font-size:12px}
+.kcard .name{margin:2px 0 0;color:#1a1a2e;font-size:14px;font-weight:500;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.kcard .meta{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:#888;margin-top:8px;width:100%}
+.kcard .meta .sp{display:flex;align-items:center;gap:4px;color:#666;background:#f8f9ff;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.kcard-quick{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;border:none;background:var(--success);color:#fff;font-size:14px;font-weight:700;cursor:pointer;opacity:0;transform:scale(.7);transition:var(--transition);display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 2px 6px rgba(47,158,68,.3)}
+.kcard:hover .kcard-quick{opacity:1;transform:scale(1)}
+.kcard-quick:hover{background:#237d32;transform:scale(1.15)!important}
+.kcard{padding-right:36px}
+.btn-add{width:auto!important;padding:14px 28px;border-radius:28px;font-size:15px;font-weight:600;background:var(--brand-grad);box-shadow:0 6px 20px rgba(102,126,234,.4);white-space:nowrap;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;flex:0 0 auto;transition:var(--transition)}
+.btn-add:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(102,126,234,.5);background:linear-gradient(135deg,#5a6fd6,#6a4199)}
+.btn-add:active{transform:translateY(-1px)}
+
+.kanban-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-bottom:18px}
+.kstat{background:var(--card-bg);border-radius:var(--radius);padding:14px;box-shadow:var(--card-shadow);display:flex;align-items:center;gap:12px;transition:var(--transition);min-width:0}
+.kstat:hover{transform:translateY(-3px);box-shadow:var(--card-shadow-hover)}
+.kstat .ic{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;background:#f0f2ff}
+.kstat .n{font-size:24px;font-weight:700;color:#1a1a2e;line-height:1}
+.kstat .l{font-size:12px;color:#888;margin-top:4px}
+.page-h{gap:16px;margin-bottom:18px}
+/* 公告栏 */
+.announcement-bar{background:linear-gradient(135deg,#fff9e6,#fff3cd);border:1px solid #ffe58f;border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;box-shadow:0 2px 10px rgba(245,159,0,.06)}
+.announcement-bar.empty{background:transparent;border:1px dashed #d9d9d9;color:#999}
+.announcement-bar .ah{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.announcement-bar .at{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#b45309}
+.announcement-bar .at::before{content:'📢'}
+.announcement-bar .abtns{display:flex;gap:6px;flex-shrink:0}
+.announcement-bar .abtn{font-size:12px;padding:4px 10px;border-radius:6px;border:1px solid #d4b106;background:#fff;color:#b45309;cursor:pointer;transition:all .2s}
+.announcement-bar .abtn:hover{background:#fffbe6;border-color:#b45309}
+.announcement-bar .alist{display:flex;flex-direction:column;gap:8px}
+.announcement-bar .aitem{background:rgba(255,255,255,.7);border-radius:8px;padding:10px 12px;border-left:3px solid #f59f00}
+.announcement-bar .aitem .t{font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:2px}
+.announcement-bar .aitem .c{font-size:13px;color:#555;line-height:1.5;white-space:pre-wrap}
+.announcement-bar .aitem .m{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:11px;color:#999}
+.announcement-bar .aempty{font-size:13px;color:#999;padding:6px 0}
+.announcement-bar .aacts{margin-left:auto;display:flex;gap:6px}
+.announcement-bar .aacts button{font-size:11px;padding:2px 8px;border-radius:4px;border:1px solid #d9d9d9;background:#fff;color:#666;cursor:pointer}
+.announcement-bar .aacts button:hover{color:#b45309;border-color:#b45309}
+/* 看板头部：标题在左，公告栏在右（紧凑模式） */
+.page-h.kanban-header{align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:8px}
+.page-h.kanban-header .page-h-title{flex:0 0 auto;min-width:220px;max-width:260px}
+.page-h.kanban-header .btn-add{padding:10px 20px;font-size:14px;border-radius:24px;margin-bottom:0}
+.page-h.kanban-header .announcement-bar{flex:1;min-width:380px;max-width:100%;margin-bottom:0;max-height:180px;display:flex;flex-direction:column;overflow:hidden;padding:8px 12px}
+.page-h.kanban-header .announcement-bar .ah{margin-bottom:4px}
+.page-h.kanban-header .announcement-bar .alist{overflow-y:auto;max-height:140px;padding-right:4px;gap:6px}
+.page-h.kanban-header .announcement-bar .aitem{padding:8px 10px}
+.page-h.kanban-header .announcement-bar .aitem .m{margin-top:4px}
+.page-h.kanban-header .announcement-bar .aempty{padding:0}
+@media (max-width:900px){
+.page-h.kanban-header .announcement-bar{width:100%;margin-top:10px;max-height:none}
+.page-h.kanban-header .announcement-bar .alist{max-height:120px}
+.page-h.kanban-header .btn-add{margin-top:10px}
+}
+/* 优先级标签 */
+.pri{display:inline-block;padding:2px 6px;border-radius:4px;font-size:11px}
+.pri.h{background:#fff3e0;color:#e65100}
+.pri.n{background:#e8f5e9;color:#388e3c}
+.pri.l{background:#f5f5f5;color:#888}
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;padding:10px 12px;background:linear-gradient(180deg,#f8f9fa,#f0f1f3);border-bottom:2px solid #e0e0e0;font-weight:600;color:#555;font-size:12px;text-transform:none;letter-spacing:.2px}
+td{padding:10px 12px;border-bottom:1px solid var(--border-light);transition:background var(--transition)}
+tr:hover td{background:#f5f7ff}
+tr{cursor:pointer}
+/* 搜索栏 */
+.search-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.search-bar input,.search-bar select{padding:7px 10px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:13px;outline:none;flex:0 0 auto;transition:var(--transition);background:#fafbfc}
+.search-bar input:focus,.search-bar select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(102,126,234,.1);background:#fff}
+.search-bar input{width:140px}
+.search-bar button{flex:0 0 auto !important;width:auto !important;white-space:nowrap}
+/* 模态框 */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.45);z-index:1000;justify-content:center;align-items:center;overflow-y:auto;padding:20px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.modal-overlay.show{display:flex;animation:modalOverlayIn .2s ease}
+@keyframes modalOverlayIn{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;border-radius:16px;width:95%;max-width:700px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.2),0 4px 16px rgba(0,0,0,.1);animation:modalIn .25s cubic-bezier(.4,0,.2,1)}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-h{padding:16px 20px;border-bottom:1px solid var(--border-light);display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:600;flex:0 0 auto;background:linear-gradient(180deg,#fafbfc,#fff)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:#999;padding:4px 8px}
+.modal-close:hover{color:#333}
+.modal-b{flex:1;overflow-y:auto;padding:20px;min-height:0}
+/* 表单 */
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-row.single{grid-template-columns:1fr}
+.form-item label{display:block;font-size:12px;color:#777;margin-bottom:4px}
+.form-item input,.form-item select,.form-item textarea{width:100%;padding:8px 12px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:13px;outline:none;transition:var(--transition);background:#fafbfc}
+.form-item input:focus,.form-item select:focus,.form-item textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(102,126,234,.1);background:#fff}
+.form-item textarea{resize:vertical;min-height:60px}
+.form-actions{position:sticky;bottom:0;display:flex;gap:10px;justify-content:flex-end;margin-top:16px;padding:14px 0 20px;border-top:1px solid var(--border-light);background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.05)}
+/* 操作记录：内容过长时内部滚动，不撑高弹窗 */
+.audit-log-body{max-height:260px;overflow-y:auto;padding-right:4px}
+/* 阶段进度 */
+.stages{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0;justify-content:center}
+.sdot{width:36px;height:36px;border-radius:50%;border:2px solid #ddd;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:#fff;position:relative;cursor:default;transition:var(--transition)}
+.sdot.done{background:var(--success);border-color:var(--success);color:#fff}
+.sdot.now{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 5px rgba(102,126,234,.2),0 2px 8px rgba(102,126,234,.3)}
+.sline{width:28px;height:3px;background:#ddd;border-radius:2px;transition:background var(--transition)}
+.sline.done{background:var(--success)}
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);padding:12px 28px;border-radius:10px;color:#fff;font-size:13px;z-index:9999;animation:toastIn .3s cubic-bezier(.4,0,.2,1) forwards;box-shadow:0 8px 24px rgba(0,0,0,.15);font-weight:500;display:flex;align-items:center;gap:8px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.toast.success{background:rgba(47,158,68,.95)}
+.toast.error{background:rgba(224,49,49,.95)}
+.toast.warning{background:rgba(245,159,0,.95)}
+.toast.info{background:rgba(25,113,194,.95)}
+@keyframes toastIn{0%{opacity:0;top:0;transform:translateX(-50%) translateY(-10px)}15%{opacity:1;top:20px;transform:translateX(-50%) translateY(0)}85%{opacity:1;top:20px}100%{opacity:0;top:0;transform:translateX(-50%) translateY(-10px)}}
+/* 统计网格 */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-grid.three-cols{grid-template-columns:1fr 1fr 1fr}
+.progress-item{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f5f5f5;font-size:13px}
+/* 产品详情 */
+.detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px}
+.dl{font-size:11px;color:#888}.dv{font-size:13px;margin-bottom:10px}
+/* Tabs */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--border-light);margin-bottom:14px}
+.tab{padding:8px 16px;cursor:pointer;font-size:13px;color:#888;border-bottom:2px solid transparent;margin-bottom:-2px;transition:var(--transition)}
+.tab:hover{color:#555}
+.tab.active{color:var(--brand);border-bottom-color:var(--brand);font-weight:600}
+/* 分页 */
+.pagination{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:16px;font-size:13px}
+.pagination button{padding:6px 12px;border:1.5px solid #e0e0e0;border-radius:8px;background:#fff;cursor:pointer;transition:var(--transition);font-size:13px}
+.pagination button:hover{border-color:var(--brand);color:var(--brand);background:#f5f7ff;transform:translateY(-1px)}
+.pagination button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.pagination span{color:#888}
+/* 图片查看器 */
+.lightbox{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:10000;justify-content:center;align-items:center;cursor:zoom-out;animation:fadeIn .2s}
+.lightbox.show{display:flex}
+.lightbox img{max-width:90%;max-height:90%;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.4);animation:zoomIn .2s}
+.lightbox .close{position:absolute;top:20px;right:30px;color:#fff;font-size:36px;cursor:pointer;opacity:.8;transition:opacity .2s}
+.lightbox .close:hover{opacity:1}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes zoomIn{from{transform:scale(.9)}to{transform:scale(1)}}
+.img-thumb{cursor:zoom-in;transition:transform .2s}
+.img-thumb:hover{transform:scale(1.03)}
+/* 图片上传 */
+.upload-zone{width:100%;height:100px;border:2px dashed #d0d0d0;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--transition);position:relative;overflow:hidden;background:#fafbfc}
+.upload-zone:hover{border-color:var(--brand);background:#f5f7ff}
+.upload-zone.drag-over{border-color:#667eea;background:#eef1ff;box-shadow:0 0 0 4px rgba(102,126,234,.15);border-style:solid}
+.upload-zone.has-img{border-style:solid;border-color:#e0e0e0}
+.upload-zone img{position:absolute;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.upload-zone .txt{color:#bbb;font-size:13px;text-align:center;z-index:1;pointer-events:none}
+.upload-zone .txt span{display:block;font-size:26px;margin-bottom:4px}
+.upload-zone.has-img .txt{background:rgba(0,0,0,.5);color:#fff;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s}
+.upload-zone.has-img:hover .txt{opacity:1}
+.upload-zone.drag-over .txt{background:rgba(102,126,234,.9);color:#fff;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:0}
+/* 响应式 */
+@media(max-width:1200px){
+  .kanban{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+  .kcard .icon{width:54px;height:54px;font-size:20px}
+}
+@media(max-width:992px){
+  .kanban{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  .kcol{padding:12px}
+  .kcard{padding:10px}
+  .kcard .meta{flex-wrap:wrap}
+}
+@media(max-width:768px){
+  .sidebar{width:50px}.sidebar span,.side-h span{display:none}
+  .main{padding:14px}
+  .kanban{grid-template-columns:1fr}
+  .kcard .head{flex-wrap:nowrap}
+  .kcard .icon{width:48px;height:48px;font-size:18px}
+  .kstat{padding:10px;gap:8px}
+  .kstat .ic{width:34px;height:34px;font-size:16px}
+  .kstat .n{font-size:18px}
+  .kstat .l{font-size:10px}
+  .stat-grid,.stat-grid.three-cols{grid-template-columns:1fr}
+  .stat-grid.three-cols{flex:0 0 auto}
+  .stat-grid.three-cols .chart-box{min-height:160px}
+}
+@media(max-width:480px){
+  .login-box{width:92%;padding:32px 20px;border-radius:12px}
+  .login-box h1{font-size:22px}
+  .login-box .sub{font-size:12px;margin-bottom:24px}
+  .kcard .name{font-size:13px}
+  .kcard .meta{font-size:10px;gap:4px}
+  .search-bar input,.search-bar select{width:100%}
+}
+/* 拖拽 */
+.kcard.dragging{opacity:.5;transform:scale(.95);border:2px dashed #667eea}
+.kcol.drop-target{background:#f0f3ff;box-shadow:0 0 0 3px rgba(102,126,234,.25);border-top-width:6px}
+/* 批量操作栏 */
+.batch-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0}
+.batch-bar select,.batch-bar input{padding:6px 10px;border:1.5px solid #e0e0e0;border-radius:8px;font-size:12px;transition:var(--transition)}
+.batch-bar input{width:120px}
+.batch-bar .count{font-size:12px;color:#667eea;font-weight:600}
+/* 预警 */
+.alert-item{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;margin-bottom:6px;font-size:12px;cursor:pointer;transition:var(--transition)}
+.alert-item:hover{transform:translateX(6px)}
+.alert-item.danger{background:#fff5f5;border-left:3px solid #e03131}
+.alert-item.warning{background:#fffdf5;border-left:3px solid #f59f00}
+.alert-item.info{background:#fff7f0;border-left:3px solid #e07b39}
+.alert-item.muted{background:#f8f9fa;border-left:3px solid #adb5bd}
+.alert-item .alert-icon{font-size:16px;flex-shrink:0;line-height:1.4}
+.alert-body{flex:1;min-width:0}
+.alert-title{font-weight:600;color:#333;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alert-sku{color:#999;font-size:11px;font-weight:400;margin-left:4px}
+.alert-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:3px}
+.alert-tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600;white-space:nowrap}
+.alert-tag.danger{background:#ffe3e3;color:#c92a2a}
+.alert-tag.warning{background:#fff3bf;color:#e67700}
+.alert-tag.info{background:#ffe8cc;color:#d9480f}
+.alert-tag.muted{background:#e9ecef;color:#495057}
+.alert-stage,.alert-owner{color:#868e96;font-size:11px;white-space:nowrap}
+.alert-more:hover{background:#f0f4ff!important;border-radius:0 0 8px 8px}
+.chart-box{width:100%;height:260px;margin:8px 0}
+/* 优先级颜色区分 - 看板卡片左上角色标 */
+.kcard.pri-high::before{background:#e03131!important;width:5px}
+.kcard.pri-normal::before{}
+.kcard.pri-low::before{background:#adb5bd!important;width:2px}
+.kcard .pri-badge{position:absolute;top:0;right:0;padding:2px 8px 4px 12px;font-size:10px;font-weight:700;color:#fff;border-radius:0 10px 0 10px}
+.kcard.pri-high .pri-badge{background:#e03131}
+.kcard.pri-normal .pri-badge{background:#388e3c}
+.kcard.pri-low .pri-badge{background:#adb5bd;color:#555}
+/* 逾期/停滞高亮 */
+.kcard.overdue{border-color:#e03131;box-shadow:0 0 0 2px rgba(224,49,49,.15)}
+.kcard.stuck{border-color:#f59f00;box-shadow:0 0 0 2px rgba(245,159,0,.15)}
+/* 暗黑模式 */
+body.dark-mode{background:#1a1a2e;color:#e0e0e0}
+body.dark-mode .main{background:linear-gradient(180deg,#1a1a2e,#16213e)}
+body.dark-mode .app.dashboard-active .main{background:#1a1a2e}
+body.dark-mode .card,body.dark-mode .stat-card,body.dark-mode .kcol,body.dark-mode .kstat,body.dark-mode .modal{background:#16213e;border-color:#2a2a4a}
+body.dark-mode .form-actions{background:#16213e;border-color:#2a2a4a}
+body.dark-mode .kcol-h{background:#16213e}
+body.dark-mode .kcard{background:#1a1a3a;border-color:#2a2a4a}
+body.dark-mode .kcard:hover{box-shadow:0 8px 20px rgba(0,0,0,.4)}
+body.dark-mode table,body.dark-mode th,body.dark-mode td{border-color:#2a2a4a}
+body.dark-mode th{background:#0f3460;color:#aaa}
+body.dark-mode tr:hover td{background:#1a1a4a}
+body.dark-mode .btn-outline{border-color:#444;background:transparent;color:#aaa}
+body.dark-mode .btn-outline:hover{border-color:#667eea;color:#667eea}
+body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#1a1a3a;border-color:#444;color:#ddd}
+body.dark-mode input:focus,body.dark-mode select:focus,body.dark-mode textarea:focus{border-color:#667eea}
+body.dark-mode .form-item label{color:#aaa}
+body.dark-mode .sidebar{background:linear-gradient(180deg,#0f1235,#0a0c25)}
+body.dark-mode .nav a:hover{background:rgba(255,255,255,.05)}
+body.dark-mode .nav a.active{background:linear-gradient(90deg,rgba(102,126,234,.25),rgba(118,75,162,.2));box-shadow:0 2px 10px rgba(102,126,234,.25)}
+body.dark-mode .admin-section{background:rgba(102,126,234,.06);border-color:rgba(102,126,234,.18)}
+body.dark-mode .side-f{background:rgba(0,0,0,.18)}
+body.dark-mode .side-f .icon-btn:hover{background:rgba(255,255,255,.08)}
+body.dark-mode .side-f .meta{border-top-color:rgba(255,255,255,.06)}
+body.dark-mode .dl{color:#999}
+body.dark-mode .dv{color:#ddd}
+body.dark-mode .kanban-filter{background:#16213e}
+body.dark-mode .kcol-empty{border-color:#333;color:#666}
+body.dark-mode .alert-item{background:rgba(0,0,0,.15)}
+body.dark-mode .alert-item.danger{background:rgba(224,49,49,.08)}
+body.dark-mode .alert-item.warning{background:rgba(245,159,0,.08)}
+/* 标签系统 */
+.tag-list{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag-item{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:12px;font-size:11px;background:linear-gradient(135deg,#f0f2ff,#e8eaff);color:var(--brand);white-space:nowrap;transition:var(--transition)}
+.tag-item:hover{box-shadow:0 2px 6px rgba(102,126,234,.2)}
+.tag-item .tag-remove{cursor:pointer;font-weight:700;margin-left:2px;font-size:12px;line-height:1;color:#999;transition:color .2s}
+.tag-item .tag-remove:hover{color:#e03131}
+.tag-add{display:inline-flex;align-items:center;gap:2px;padding:2px 8px;border-radius:12px;font-size:11px;border:1px dashed #d9d9d9;color:#aaa;cursor:pointer;background:transparent;transition:all .2s}
+.tag-add:hover{border-color:#667eea;color:#667eea;background:#f0f3ff}
+body.dark-mode .tag-item{background:#1a1a4a;color:#667eea}
+body.dark-mode .tag-add{border-color:#444;color:#666}
+body.dark-mode .tag-add:hover{border-color:#667eea}
+/* 星级评分 */
+.stars{display:inline-flex;gap:2px;cursor:pointer}
+.star{font-size:18px;color:#ddd;transition:color .15s;user-select:none}
+.star.active{color:#ffc107}
+.stars:hover .star{color:#ffc107}
+.star:hover~.star{color:#ddd!important}
+.stars.readonly{cursor:default}
+.stars.readonly:hover .star:not(.active){color:#ddd}
+/* 导入区 */
+.import-zone{border:2px dashed #d0d0d0;border-radius:var(--radius);padding:32px;text-align:center;cursor:pointer;transition:var(--transition)}
+.import-zone:hover{border-color:var(--brand);background:#f5f7ff}
+.import-zone .icon{font-size:40px;margin-bottom:8px}
+.import-zone .hint{color:#aaa;font-size:13px}
+.import-zone .result{margin-top:10px;font-size:13px;color:#388e3c}
+/* 设置卡片 */
+.setting-card{border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;transition:var(--transition);background:#fff}
+.setting-card:hover{box-shadow:var(--card-shadow);border-color:rgba(102,126,234,.2)}
+.setting-card .info h4{font-size:14px;margin-bottom:4px}
+.setting-card .info p{font-size:12px;color:#888}
+body.dark-mode .setting-card{border-color:#2a2a4a}
+/* 回收站提示 */
+.trash-warning{background:#fff3e0;border:1px solid #ff9800;border-radius:8px;padding:10px 14px;font-size:12px;color:#e65100;margin-bottom:12px}
+/* 阶段高亮标签 */
+.stage-badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:#f0f2ff;color:#667eea}
+</style>
+</head>
+<body>
+<!-- 登录 -->
+<div id="loginPage" class="login-page">
+<div class="login-box" id="loginBox">
+<h1>📦 森哲ERP</h1>
+<p class="sub">全托管新品上架追踪系统</p>
+<div class="form-group"><label>用户名</label><input id="loginUser" placeholder="用户名" autocomplete="off"></div>
+<div class="form-group"><label>密码</label><input id="loginPass" type="password" placeholder="密码"></div>
+<label style="display:flex;align-items:center;gap:6px;font-size:12px;color:#888;margin-bottom:10px;cursor:pointer"><input type="checkbox" id="rememberMe" checked style="accent-color:#667eea;cursor:pointer"> 记住我（永久登录）</label>
+<button class="btn btn-primary" id="loginBtn">登 录</button>
+<p style="text-align:center;color:#bbb;font-size:12px;margin-top:12px">没有账号？<a href="#" id="showRegister" style="color:#667eea">注册新账号</a></p>
+<div id="loginError" style="color:#e03131;font-size:13px;text-align:center;margin-top:10px;display:none"></div>
+<div id="loginSuccess" style="color:#2e7d32;font-size:13px;text-align:center;margin-top:10px;display:none"></div>
+</div>
+<div class="login-box" id="registerBox" style="display:none">
+<h1>📝 注册账号</h1>
+<p class="sub">创建你的 森哲ERP 账号</p>
+<div class="form-group"><label>用户名 *</label><input id="regUser" placeholder="用户名（登录用）" autocomplete="off"></div>
+<div class="form-group"><label>真实姓名 *</label><input id="regName" placeholder="请输入真实姓名" autocomplete="off"></div>
+<div class="form-group"><label>密码 *</label><input id="regPass" type="password" placeholder="至少4个字符"></div>
+<div class="form-group"><label>确认密码 *</label><input id="regPass2" type="password" placeholder="再次输入密码"></div>
+<button class="btn btn-primary" id="registerBtn">注 册</button>
+<p style="text-align:center;color:#bbb;font-size:12px;margin-top:12px">已有账号？<a href="#" id="showLogin" style="color:#667eea">返回登录</a></p>
+<div id="regError" style="color:#e03131;font-size:13px;text-align:center;margin-top:10px;display:none"></div>
+<div id="regSuccess" style="color:#2e7d32;font-size:13px;text-align:center;margin-top:10px;display:none"></div>
+</div>
+</div>
+
+<!-- 主界面 -->
+<div id="app" style="display:none" class="app">
+<div class="sidebar">
+<div class="side-h"><div class="logo">📦</div><span>森哲ERP</span></div>
+<div class="nav">
+  <div class="nav-section-label">业务中心</div>
+  <div class="nav-section">
+    <a class="active" href="javascript:void(navigate('dashboard'))" data-page="dashboard"><span class="icon">📊</span> <span>工作台</span></a>
+    <a href="javascript:void(navigate('kanban'))" data-page="kanban"><span class="icon">📋</span> <span>进度看板</span></a>
+    <a href="javascript:void(navigate('products'))" data-page="products"><span class="icon">📦</span> <span>产品管理</span></a>
+    <a href="javascript:void(navigate('suppliers'))" data-page="suppliers"><span class="icon">🏭</span> <span>供应商管理</span></a>
+    <a href="javascript:void(navigate('analytics'))" data-page="analytics"><span class="icon">📈</span> <span>数据分析</span></a>
+    <a href="javascript:void(navigate('audit'))" data-page="audit"><span class="icon">📝</span> <span>操作日志</span></a>
+    <a href="javascript:void(navigate('trash'))" data-page="trash" id="navTrash"><span class="icon">🗑</span> <span>回收站</span></a>
+  </div>
+  <div id="adminSection" style="display:none">
+    <div class="admin-section">
+      <div class="nav-section-label">系统管理</div>
+      <div class="nav-section">
+        <a href="javascript:void(navigate('settings'))" data-page="settings" id="navSettings"><span class="icon">⚙</span> <span>系统管理</span></a>
+        <a href="javascript:void(navigate('users'))" data-page="users" id="navUsers"><span class="icon">👥</span> <span>用户管理</span></a>
+        <a href="javascript:void(navigate('user_trash'))" data-page="user_trash" id="navUserTrash"><span class="icon">🗑</span> <span>用户回收站</span></a>
+        <a href="javascript:void(navigate('login_logs'))" data-page="login_logs" id="navLoginLogs"><span class="icon">📋</span> <span>登录日志</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="side-f">
+  <div class="user-row">
+    <div class="profile">
+      <div class="avatar" id="sideAvatar" title="点击更换头像">
+        <img id="sideAvatarImg" src="" alt="" style="display:none;width:100%;height:100%;object-fit:cover;border-radius:50%">
+        <span id="sideAvatarIcon">👤</span>
+      </div>
+      <input type="file" id="avatarInput" accept="image/jpeg,image/png,image/gif,image/webp" style="display:none">
+      <div class="profile-info">
+        <div class="user-name"><span id="sideUser"></span><span id="editNameBtn" class="edit-name-btn" title="修改真实姓名">✏️</span></div>
+        <div class="user-role" id="sideRole">普通用户</div>
+        <div class="user-id" id="sideUid"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <a href="#" id="chgPwdBtn" class="icon-btn" data-tip="修改密码"><span>🔑</span><span>密码</span></a>
+      <a href="#" id="logoutBtn" class="icon-btn" data-tip="退出登录"><span>🚪</span><span>退出</span></a>
+      <a href="#" id="darkToggle" class="icon-btn" data-tip="切换主题"><span>🌙</span><span>主题</span></a>
+    </div>
+  </div>
+  <div class="meta"><span class="ver" id="appVer"></span></div>
+</div>
+</div>
+<div class="main" id="mainContent"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script>
+var API='',token='',currentUser=null;
+var suppliers=[],currentPage='dashboard';
+
+// Toast
+function toast(msg,type){type=type||'success';var t=document.createElement('div');t.className='toast '+type;t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},3000)}
+
+// HTTP
+async function api(url,opts){opts=opts||{};var h={'Content-Type':'application/json'};if(token)h['Authorization']='Bearer '+token;var res=await fetch(API+url,{method:opts.method||'GET',headers:Object.assign(h,opts.headers||{}),body:opts.body});if(res.status===401){logout();throw new Error('登录过期')}if(!res.ok){var e=await res.json().catch(function(){return{}});throw new Error(e.detail||'请求失败')}return res.json()}
+
+// 自动登录：页面加载时检测 localStorage 中的 token
+(async function autoLogin(){
+try{var savedToken=localStorage.getItem('erp_token');var savedUser=localStorage.getItem('erp_user');
+if(!savedToken||!savedUser)return;
+token=savedToken;
+var me=await api('/api/auth/me');
+if(!me||!me.id){token='';return}
+currentUser=me;
+document.getElementById('loginPage').style.display='none';
+document.getElementById('app').style.display='flex';
+document.getElementById('sideUser').textContent=currentUser.display_name;
+var roleEl=document.getElementById('sideRole');if(roleEl){roleEl.textContent=currentUser.role==='admin'?'管理员':'普通用户';roleEl.classList.toggle('admin',currentUser.role==='admin')}
+var uidEl=document.getElementById('sideUid');if(uidEl)uidEl.textContent='ID: '+currentUser.id;
+renderAvatar(currentUser.avatar_url);
+try{document.getElementById('appVer').textContent=APP_VERSION;}catch(e){}
+if(currentUser.role==='admin'){document.getElementById('adminSection').style.display='';}
+try{await loadSuppliers();}catch(e){console.error('loadSuppliers failed:',e)}
+navigate('dashboard');
+}catch(e){token='';currentUser=null;try{localStorage.removeItem('erp_token');localStorage.removeItem('erp_user');}catch(ex){}}
+})();
+
+// 登录
+document.getElementById('loginBtn').onclick=async function(){
+var u=document.getElementById('loginUser').value.trim();
+var p=document.getElementById('loginPass').value.trim();
+var err=document.getElementById('loginError');
+if(!u||!p){err.style.display='block';err.textContent='请输入用户名和密码';return}
+err.style.display='none';
+var btn=document.getElementById('loginBtn');
+btn.disabled=true;btn.textContent='登录中...';
+try{
+var r=await api('/api/auth/login',{method:'POST',body:JSON.stringify({username:u,password:p})});
+token=r.token;currentUser=r.user;
+if(document.getElementById('rememberMe').checked){try{localStorage.setItem('erp_token',r.token);localStorage.setItem('erp_user',JSON.stringify(r.user));}catch(e){}}
+document.getElementById('loginPage').style.display='none';
+document.getElementById('app').style.display='flex';
+document.getElementById('sideUser').textContent=currentUser.display_name;
+var roleEl=document.getElementById('sideRole');if(roleEl){roleEl.textContent=currentUser.role==='admin'?'管理员':'普通用户';roleEl.classList.toggle('admin',currentUser.role==='admin')}
+var uidEl=document.getElementById('sideUid');if(uidEl)uidEl.textContent='ID: '+currentUser.id;
+renderAvatar(currentUser.avatar_url);
+try{document.getElementById('appVer').textContent=APP_VERSION;}catch(e){}
+if(currentUser.role==='admin'){document.getElementById('adminSection').style.display='';}
+try{await loadSuppliers();}catch(e){console.error('loadSuppliers failed:',e)}
+navigate('dashboard');
+}catch(e){err.style.display='block';err.textContent=e.message}
+finally{btn.disabled=false;btn.textContent='登 录'}
+};
+document.getElementById('loginPass').onkeydown=function(e){if(e.key==='Enter')document.getElementById('loginBtn').click()};
+
+// 登录/注册切换
+document.getElementById('showRegister').onclick=function(e){e.preventDefault();document.getElementById('loginBox').style.display='none';document.getElementById('registerBox').style.display='block';document.getElementById('loginError').style.display='none';document.getElementById('regSuccess').style.display='none'};
+document.getElementById('showLogin').onclick=function(e){e.preventDefault();document.getElementById('registerBox').style.display='none';document.getElementById('loginBox').style.display='block';document.getElementById('regError').style.display='none'};
+
+// 注册
+document.getElementById('registerBtn').onclick=async function(){
+var u=document.getElementById('regUser').value.trim();
+var n=document.getElementById('regName').value.trim();
+var p=document.getElementById('regPass').value.trim();
+var p2=document.getElementById('regPass2').value.trim();
+var err=document.getElementById('regError');
+var suc=document.getElementById('regSuccess');
+err.style.display='none';suc.style.display='none';
+if(!u){err.style.display='block';err.textContent='请输入用户名';return}
+if(u.length<2){err.style.display='block';err.textContent='用户名至少2个字符';return}
+if(!n){err.style.display='block';err.textContent='请输入真实姓名';return}
+if(!p){err.style.display='block';err.textContent='请输入密码';return}
+if(p.length<4){err.style.display='block';err.textContent='密码至少4个字符';return}
+if(p!==p2){err.style.display='block';err.textContent='两次密码不一致';return}
+var btn=document.getElementById('registerBtn');
+btn.disabled=true;btn.textContent='注册中...';
+try{
+var r=await api('/api/auth/public_register',{method:'POST',body:JSON.stringify({username:u,password:p,display_name:n})});
+suc.style.display='block';suc.textContent='注册成功！请返回登录';
+setTimeout(function(){document.getElementById('showLogin').click()},2000);
+}catch(e){err.style.display='block';err.textContent=e.message}
+finally{btn.disabled=false;btn.textContent='注 册'}
+};
+document.getElementById('regPass2').onkeydown=function(e){if(e.key==='Enter')document.getElementById('registerBtn').click()};
+
+function logout(){token='';currentUser=null;try{localStorage.removeItem('erp_token');localStorage.removeItem('erp_user');}catch(e){}document.getElementById('loginPage').style.display='flex';document.getElementById('app').style.display='none';document.getElementById('loginUser').value='';document.getElementById('loginPass').value=''}
+document.getElementById('logoutBtn').onclick=function(e){if(e&&e.preventDefault)e.preventDefault();logout()};
+// 暗黑模式
+(function(){try{if(localStorage.getItem('darkMode')==='1'){document.body.classList.add('dark-mode');var dt=document.getElementById('darkToggle');if(dt){var icon=dt.querySelector('span');if(icon)icon.textContent='☀️'}}}catch(f){}})();
+var darkToggleEl=document.getElementById('darkToggle');
+if(darkToggleEl){
+darkToggleEl.onclick=function(e){if(e&&e.preventDefault)e.preventDefault();var isDark=document.body.classList.toggle('dark-mode');try{localStorage.setItem('darkMode',isDark?'1':'0')}catch(f){}var icon=this.querySelector('span');if(icon)icon.textContent=isDark?'☀️':'🌙'};
+}
+
+// 头像渲染与上传
+function renderAvatar(url){
+var img=document.getElementById('sideAvatarImg');
+var icon=document.getElementById('sideAvatarIcon');
+if(url){
+  img.src=url;img.style.display='block';
+  if(icon)icon.style.display='none';
+}else{
+  img.style.display='none';img.src='';
+  if(icon)icon.style.display='';
+}
+}
+var sideAvatarEl=document.getElementById('sideAvatar');
+var avatarInputEl=document.getElementById('avatarInput');
+if(sideAvatarEl&&avatarInputEl){
+sideAvatarEl.onclick=function(){avatarInputEl.click()};
+avatarInputEl.onchange=async function(){
+  var file=this.files[0];
+  if(!file)return;
+  var valid=['image/jpeg','image/png','image/gif','image/webp'];
+  if(valid.indexOf(file.type)===-1){toast('仅支持 jpg/png/gif/webp 图片','warning');return;}
+  if(file.size>2*1024*1024){toast('图片不能超过 2MB','warning');return;}
+  var fd=new FormData();fd.append('file',file);
+  try{
+    sideAvatarEl.style.opacity='.6';
+    var res=await fetch(API+'/api/auth/avatar',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});
+    if(!res.ok){var err=await res.json().catch(function(){return{}});throw new Error(err.detail||'上传失败')}
+    var data=await res.json();
+    renderAvatar(data.url);
+    if(currentUser)currentUser.avatar_url=data.url;
+    toast('头像更新成功');
+  }catch(e){toast(e.message,'error')}
+  finally{sideAvatarEl.style.opacity='1';avatarInputEl.value='';}
+};
+}
+
+// 导航（导航链接已内联 onclick）
+async function navigate(page){
+try{
+currentPage=page;
+document.querySelectorAll('.nav a').forEach(function(x){x.classList.remove('active')});
+var active=document.querySelector('.nav a[data-page=\"'+page+'\"]');if(active)active.classList.add('active');
+// 工作台页面不强制主区域撑满视口，防止内容少时底部空白；其他页面恢复默认
+var appEl=document.getElementById('app');
+if(appEl){if(page==='dashboard'){appEl.classList.add('dashboard-active');}else{appEl.classList.remove('dashboard-active');}}
+// 整个应用锁定在视口内，body 永不滚动，由各页面内部容器处理滚动
+document.body.style.overflow='hidden';
+console.log('[navigate] switching to', page);
+var mc=document.getElementById('mainContent');
+if(mc)mc.innerHTML='<div class="page-wrapper" style="display:flex;align-items:center;justify-content:center;height:100%;color:#888"><div>加载中...</div></div>';
+var renderMap={dashboard:renderDashboard,kanban:renderKanban,products:renderProducts,suppliers:renderSuppliers,analytics:renderAnalytics,audit:renderAuditLogs,trash:renderTrash,settings:renderSettings,users:renderUsers,user_trash:renderUserTrash,login_logs:renderLoginLogs};
+var fn=renderMap[page];
+if(fn){await fn();}else{throw new Error('未知页面: '+page);}
+// 统一包裹滚动容器，确保各页面正确撑满主区域
+if(mc && mc.firstElementChild && mc.firstElementChild.className!=='page-wrapper'){
+  var wrapper=document.createElement('div');wrapper.className='page-wrapper page-'+page;
+  while(mc.firstChild){wrapper.appendChild(mc.firstChild);}
+  mc.appendChild(wrapper);
+}
+console.log('[navigate] switched to', page, 'OK');
+}catch(e){console.error('navigate error ['+page+']:',e);toast('['+page+']页面切换失败: '+e.message,'error');var mc2=document.getElementById('mainContent');if(mc2)mc2.innerHTML='<div class="page-wrapper" style="padding:30px"><div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:48px;margin-bottom:16px">⚠️</div><h3 style="margin-bottom:10px">页面加载失败</h3><p style="color:#888;margin-bottom:8px">'+esc(e.message)+'</p><p style="color:#aaa;font-size:12px;margin-bottom:20px">页面: '+esc(page)+'</p><button class="btn btn-primary" onclick="navigate(\''+page+'\')">重新加载</button></div></div>';}
+}
+
+// 辅助
+function priLabel(p){return{high:'高',normal:'中',low:'低'}[p]||p}
+function priClass(p){return{high:'h',normal:'n',low:'l'}[p]||'n'}
+var STAGES=[{key:'selection',label:'产品上架'},{key:'supplier_assignment',label:'安排供应商'},{key:'sample_time',label:'供应商报价'},{key:'supplier_quote',label:'样品'},{key:'platform_review',label:'平台审核'},{key:'first_order',label:'首单备货'}];
+function stageLabel(k){var s=STAGES.find(function(x){return x.key===k});return s?s.label:k}
+
+// ===== 工作台 =====
+var dashAlerts=[];
+async function renderDashboard(){
+try{
+var s=await api('/api/dashboard/stats');
+var inProgress=(s.total||0)-(s.failed_count||0);
+var r=await api('/api/products?page=1&page_size=8');
+dashAlerts=[];
+try{dashAlerts=await api('/api/dashboard/alerts')}catch(e){console.error('加载预警失败',e)}
+var html='<div class="dashboard-page">';
+html+='<div class="page-h"><h2>📊 工作台</h2><div><button class="btn btn-outline btn-sm" onclick="renderDashboard()">🔄 刷新</button></div></div>';
+// 统计卡片
+html+='<div class="stats dash-stats">';
+html+='<div class="stat-card" onclick="showAllProducts()" style="cursor:pointer"><div class="ic" style="background:#eef2ff">📦</div><div><div class="n">'+s.total+'</div><div class="l">全部产品</div></div></div>';
+html+='<div class="stat-card" onclick="navigate(\'products\')" style="cursor:pointer"><div class="ic" style="background:#e8f5e9">⚡</div><div><div class="n">'+inProgress+'</div><div class="l">进行中</div></div></div>';
+html+='<div class="stat-card" onclick="showApprovedProducts()" style="cursor:pointer"><div class="ic" style="background:#e8f5e9">✅</div><div><div class="n">'+(s.review_stats? s.review_stats.approved : 0)+'</div><div class="l">审核通过</div></div></div>';
+html+='<div class="stat-card" onclick="navigate(\'products\')" style="cursor:pointer"><div class="ic" style="background:#fff3e0">⏳</div><div><div class="n">'+(s.review_stats? s.review_stats.pending : 0)+'</div><div class="l">待审核</div></div></div>';
+html+='<div class="stat-card" onclick="showRejectedProducts()" style="cursor:pointer"><div class="ic" style="background:#ffe0e0">❌</div><div><div class="n" style="color:#e03131">'+(s.review_stats? s.review_stats.rejected : 0)+'</div><div class="l">审核不通过</div></div></div>';
+html+='<div class="stat-card" onclick="showArchivedProducts()" style="cursor:pointer"><div class="ic" style="background:#f3e8ff">🏁</div><div><div class="n">'+(s.archived||0)+'</div><div class="l">已完成归档</div></div></div>';
+html+='<div class="stat-card" onclick="showFailedProducts()" style="cursor:pointer"><div class="ic" style="background:#ffe0e0">🚫</div><div><div class="n" style="color:#e03131">'+(s.failed_count||0)+'</div><div class="l">已终止</div></div></div>';
+html+='</div>';
+// 预警
+if(dashAlerts.length>0){
+html+='<div class="card"><h3>⚠️ 预警提醒 ('+dashAlerts.length+')</h3>';
+var showAll=dashAlerts.length>5;
+var displayAlerts=showAll?dashAlerts.slice(0,5):dashAlerts;
+displayAlerts.forEach(function(a){
+var cls,icon,label;
+if(a.type==='sample_overdue'){cls='danger';icon='🔴';label='已逾期';}
+else if(a.type==='sample_deadline'){cls='warning';icon='🟡';label='即将到期';}
+else if(a.type==='review_stuck'){cls='info';icon='🟠';label='审核滞留';}
+else{cls='muted';icon='⚪';label='停滞';}
+var stg=STAGES.find(function(s){return s.key===a.current_stage;});
+var stageLabel=stg?stg.label:'';
+var dueInfo=a.due_date||'';
+if(a.message)dueInfo=dueInfo?(dueInfo+' - '+a.message):a.message;
+html+='<div class="alert-item '+cls+'" onclick="openProductDetail('+a.product_id+')">';
+html+='<span class="alert-icon">'+icon+'</span>';
+html+='<div class="alert-body">';
+html+='<div class="alert-title">'+esc(a.name)+'<span class="alert-sku">'+esc(a.sku)+'</span></div>';
+html+='<div class="alert-meta">';
+html+='<span class="alert-tag '+cls+'">'+label+'</span>';
+html+=' '+(a.due_date?esc(a.due_date):'')+'';
+if(a.message)html+=' <span style="color:#e03131;font-weight:600">'+esc(a.message)+'</span>';
+if(stageLabel)html+=' <span class="alert-stage">📋 '+stageLabel+'</span>';
+html+=' <span class="alert-owner">👤 '+esc((a||{}).owner_name||'-')+'</span>';
+html+='</div></div></div>';
+});
+if(showAll){
+html+='<div id="alertExtras" style="display:none"></div>';
+html+='<div class="alert-more" onclick="toggleAllAlerts(this)" style="text-align:center;padding:8px;color:#667eea;cursor:pointer;font-size:12px;border-top:1px dashed #e8e8e8;margin-top:4px">展开全部 '+dashAlerts.length+' 条 ▼</div>';
+}
+html+='</div>';
+}
+// 图表：三列并排
+html+='<div class="stat-grid three-cols">';
+html+='<div class="card"><h3>📈 各阶段分布</h3><div class="chart-box" id="chartStage"></div></div>';
+html+='<div class="card"><h3>🎯 优先级分布</h3><div class="chart-box" id="chartPri"></div></div>';
+html+='<div class="card"><h3>👥 各负责人产品数</h3><div class="chart-box" id="chartOwner"></div></div>';
+html+='</div>';
+// 最近更新
+html+='<div class="card recent-updates"><h3>📋 最近更新</h3>';
+html+='<div class="recent-updates-body"><table><tr><th>SKU</th><th>产品名</th><th>负责人</th><th>阶段</th><th>更新时间</th></tr>';
+(r.items||[]).slice(0,6).forEach(function(p){html+='<tr onclick="openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td><td><span class="pri '+priClass(p.priority)+'">'+priLabel(p.priority)+'</span> '+esc(p.stage_label||'')+'</td><td style="font-size:11px;color:#999">'+esc((p.updated_at||'').substring(0,16))+'</td></tr>'});
+if(!r.items||r.items.length===0)html+='<tr><td colspan="5" style="text-align:center;color:#ccc">暂无产品</td></tr>';
+html+='</table></div></div>';
+html+='</div>'; // dashboard-page
+var mc=document.getElementById('mainContent');mc.innerHTML=html;
+// 延迟渲染图表
+setTimeout(function(){renderDashboardCharts(s)},300);
+}catch(e){console.error('renderDashboard error:',e);var mc=document.getElementById('mainContent');if(mc)mc.innerHTML='<div class="page-wrapper" style="padding:30px"><div class="card" style="text-align:center;padding:40px 20px"><div style="font-size:48px;margin-bottom:16px">⚠️</div><h3 style="margin-bottom:10px">工作台加载失败</h3><p style="color:#888;margin-bottom:8px">'+esc(e.message)+'</p><button class="btn btn-primary" onclick="navigate(\'dashboard\')">重新加载</button></div></div>';throw e;}
+}
+// 全局错误捕获（便于诊断）
+var APP_VERSION='20260724-permanent-login';
+
+
+
+window.onerror=function(msg,url,line,col,err){
+  var detail='JS错误: '+msg+' (行'+line+')';
+  console.error('Global error:',msg,'at',line+':'+col,err);
+  toast(detail,'error');
+  showDebugLog(detail);
+  return true;
+};
+window.addEventListener('unhandledrejection',function(e){
+  var m=e.reason&&e.reason.message?e.reason.message:String(e.reason);
+  console.error('Unhandled promise:',e.reason);
+  toast('异步错误: '+m,'error');
+  showDebugLog('异步错误: '+m);
+});
+function showDebugLog(msg){
+  var el=document.getElementById('debugLog');
+  if(!el){el=document.createElement('div');el.id='debugLog';el.style='position:fixed;bottom:0;left:0;right:0;max-height:120px;overflow-y:auto;background:rgba(0,0,0,.85);color:#fff;font-size:11px;padding:6px 10px;z-index:99999;font-family:monospace';document.body.appendChild(el)}
+  var line=document.createElement('div');line.textContent=new Date().toLocaleTimeString()+' '+msg;el.appendChild(line);
+}
+
+// 工作台图表（全局管理，防止内存泄漏）
+var _charts=[];
+var _chartResizeBound=false;
+function disposeCharts(){if(!_charts||!Array.isArray(_charts)){_charts=[];return}for(var i=0;i<_charts.length;i++){try{_charts[i].dispose()}catch(e){}}_charts=[]}
+function registerChart(c){if(!c||typeof c.dispose!=='function')return; if(!_charts||!Array.isArray(_charts))_charts=[]; _charts.push(c);
+  if(!_chartResizeBound){window.addEventListener('resize',function(){if(!_charts||!Array.isArray(_charts))return;for(var i=0;i<_charts.length;i++){try{_charts[i].resize()}catch(e){}}});_chartResizeBound=true}
+}
+function renderDashboardCharts(s){
+try{
+if(typeof echarts==='undefined')return;
+disposeCharts();
+// 阶段分布饼图
+var el1=document.getElementById('chartStage');if(el1){var c=echarts.init(el1);c.setOption({tooltip:{trigger:'item'},series:[{type:'pie',radius:['50%','75%'],center:['50%','50%'],itemStyle:{borderRadius:6,borderColor:'#fff',borderWidth:3},label:{fontSize:11},data:STAGES.map(function(st){return{name:st.label,value:(s.stage_counts&&s.stage_counts[st.key]?s.stage_counts[st.key].count:0)}}).filter(function(d){return d.value>0}),color:['#667eea','#f59f00','#2f9e44','#15aabf','#e64980','#7950f2']}],responsive:true});registerChart(c)}
+// 优先级分布柱状图
+var el2=document.getElementById('chartPri');if(el2){var c2=echarts.init(el2);c2.setOption({tooltip:{trigger:'item'},xAxis:{type:'category',data:['高','中','低'],axisLabel:{fontSize:11}},yAxis:{type:'value',minInterval:1},series:[{type:'bar',itemStyle:{borderRadius:[6,6,0,0],color:function(p){return['#e65100','#388e3c','#888'][p.dataIndex]}},barWidth:'50%',data:[(s.priority_stats? s.priority_stats.high:0)||0,(s.priority_stats? s.priority_stats.normal:0)||0,(s.priority_stats? s.priority_stats.low:0)||0]}],grid:{left:40,right:16,top:10,bottom:24},responsive:true});registerChart(c2)}
+// 负责人工作量横向柱状图
+var el3=document.getElementById('chartOwner');if(el3){
+var od=[];if(s.owner_stats){var keys=Object.keys(s.owner_stats);for(var i=0;i<keys.length;i++)od.push({name:keys[i],value:s.owner_stats[keys[i]]})}
+if(od.length===0)od.push({name:'暂无数据',value:0});
+od.sort(function(a,b){return b.value-a.value});
+var c3=echarts.init(el3);
+c3.setOption({tooltip:{trigger:'axis'},grid:{left:10,right:45,top:5,bottom:5,containLabel:true},xAxis:{type:'value',minInterval:1,axisLabel:{fontSize:10},splitLine:{lineStyle:{type:'dashed'}}},yAxis:{type:'category',data:od.map(function(d){return d.name}),axisLabel:{fontSize:11,width:55,overflow:'truncate'},inverse:true},
+series:[{type:'bar',data:od.map(function(d){return d.value}),itemStyle:{borderRadius:[0,6,6,0],color:new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:'#667eea'},{offset:1,color:'#764ba2'}])},barWidth:'50%',label:{show:true,position:'right',fontSize:10}}],responsive:true});
+registerChart(c3)
+}
+}catch(e){console.error('renderDashboardCharts error:',e);}
+}
+// 修改密码
+document.getElementById('chgPwdBtn').onclick=function(e){e.preventDefault();
+var html='<div class="modal-h">修改密码<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div class="form-row single"><div class="form-item"><label>旧密码</label><input id="cpOld" type="password"></div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>新密码 (至少6位)</label><input id="cpNew" type="password"></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="doChangePassword()">确认修改</button></div></div>';
+showModal(html);
+};
+
+// 修改真实姓名
+document.getElementById('editNameBtn').onclick=function(e){e.preventDefault();
+var currentName=document.getElementById('sideUser').textContent||'';
+var html='<div class="modal-h">修改真实姓名<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div class="form-row single"><div class="form-item"><label>真实姓名</label><input id="dnNew" type="text" value="'+esc(currentName)+'" maxlength="50" placeholder="请输入真实姓名"></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="doUpdateDisplayName()">保存</button></div></div>';
+showModal(html);
+};
+async function doUpdateDisplayName(){
+var el=document.getElementById('dnNew');if(!el)return;
+var name=el.value.trim();
+if(!name){toast('真实姓名不能为空','warning');return}
+try{
+var r=await api('/api/auth/me/display-name',{method:'PUT',body:JSON.stringify({display_name:name})});
+document.getElementById('sideUser').textContent=r.display_name;
+if(currentUser)currentUser.display_name=r.display_name;
+toast('真实姓名已更新');closeModal();
+}catch(e){toast(e.message,'error')}
+}
+async function doChangePassword(){
+var old=document.getElementById('cpOld').value,neu=document.getElementById('cpNew').value;
+if(!old||!neu){toast('请填写旧密码和新密码','warning');return}
+if(neu.length<6){toast('新密码至少6位','warning');return}
+try{await api('/api/auth/change-password',{method:'POST',body:JSON.stringify({old_password:old,new_password:neu})});closeModal();toast('密码修改成功')}catch(e){toast(e.message,'error')}
+}
+
+// ===== 看板 =====
+var kanbanFilters={owner_name:'',priority:'',search:''};
+async function renderKanban(){
+console.log('[renderKanban] start');
+try{
+// 防御：kanbanFilters 全局变量可能因缓存/重载时机问题未定义
+var filters=(typeof kanbanFilters!=='undefined'&&kanbanFilters)?kanbanFilters:{owner_name:'',priority:'',search:''};
+var q=new URLSearchParams();
+if(filters.owner_name)q.set('owner_name',filters.owner_name);
+if(filters.priority)q.set('priority',filters.priority);
+if(filters.search)q.set('search',filters.search);
+var kb=await api('/api/dashboard/kanban?'+q.toString());
+var st=await api('/api/dashboard/stats');
+var announcements=[];
+try{announcements=await api('/api/announcements');}catch(e){console.log('[renderKanban] load announcements failed',e);}
+var inProgress=(st.total||0)-(st.failed_count||0),completed=(st.archived||0);
+var html='';
+html+='<div class="kanban-page">';
+// 头部
+var isAdmin=(currentUser&&currentUser.role==='admin');
+// 缓存公告数据，避免编辑时通过 HTML 属性传参导致引号转义问题
+window.kanbanAnnouncements={};
+(announcements||[]).forEach(function(a){if(a&&a.id)window.kanbanAnnouncements[a.id]=a;});
+// 头部：标题左侧，公告栏右侧
+html+='<div class="page-h kanban-header">';
+html+='<div class="page-h-title">';
+html+='<h2 style="font-size:24px;margin-bottom:4px">📋 进度看板</h2>';
+html+='<div style="font-size:13px;color:#888;margin-bottom:10px">跟踪每个新品从产品上架到首单的全流程进度</div>';
+html+='<button class="btn btn-primary btn-add" onclick="openAddProduct()"><span style="font-size:20px">+</span><span>新增产品</span></button>';
+html+='</div>';
+html+='<div class="announcement-bar '+(announcements.length===0?'empty':'')+'">';
+html+='<div class="ah"><div class="at">公告栏</div><div class="abtns">';
+if(isAdmin)html+='<button class="abtn" onclick="openAnnouncementModal()">+ 发布公告</button>';
+html+='</div></div>';
+if(announcements.length===0){
+  html+='<div class="aempty">暂无公告</div>';
+}else{
+  html+='<div class="alist">';
+  announcements.forEach(function(a){
+    html+='<div class="aitem">'+(a.title?'<div class="t">'+esc(a.title)+'</div>':'')+'<div class="c">'+esc(a.content)+'</div>';
+    html+='<div class="m"><span>'+(a.creator_name||a.username||'管理员')+'</span><span>'+formatDateTime(a.updated_at||a.created_at)+'</span>';
+    if(isAdmin)html+='<span class="aacts"><button onclick="editAnnouncement('+a.id+')">编辑</button><button onclick="deleteAnnouncement('+a.id+')">删除</button></span>';
+    html+='</div></div>';
+  });
+  html+='</div>';
+}
+html+='</div>';
+html+='</div>';
+// 统计卡片
+html+='<div class="kanban-stats">';
+html+='<div class="kstat" onclick="showAllProducts()" style="cursor:pointer"><div class="ic" style="background:#eef2ff">📦</div><div><div class="n">'+(st.total||0)+'</div><div class="l">全部产品</div></div></div>';
+html+='<div class="kstat" onclick="navigate(\'products\')" style="cursor:pointer"><div class="ic" style="background:#fff3e0">⚡</div><div><div class="n">'+inProgress+'</div><div class="l">进行中</div></div></div>';
+html+='<div class="kstat" onclick="showApprovedProducts()" style="cursor:pointer"><div class="ic" style="background:#e8f5e9">✅</div><div><div class="n">'+(st.review_stats?st.review_stats.approved:0)+'</div><div class="l">审核通过</div></div></div>';
+html+='<div class="kstat" onclick="showRejectedProducts()" style="cursor:pointer"><div class="ic" style="background:#ffe0e0">❌</div><div><div class="n">'+(st.review_stats?st.review_stats.rejected:0)+'</div><div class="l">审核不通过</div></div></div>';
+html+='<div class="kstat" onclick="showArchivedProducts()" style="cursor:pointer"><div class="ic" style="background:#f3e8ff">🏁</div><div><div class="n">'+(st.archived||0)+'</div><div class="l">已完成归档</div></div></div>';
+html+='<div class="kstat" onclick="showFailedProducts()" style="cursor:pointer"><div class="ic" style="background:#ffe0e0">🚫</div><div><div class="n">'+(st.failed_count||0)+'</div><div class="l">已终止</div></div></div>';
+html+='</div>';
+// 筛选栏
+html+='<div class="kanban-filter" style="display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;padding:12px 16px;background:#fff;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.04)">';
+html+='<span style="font-size:13px;font-weight:600;color:#666;margin-right:4px">🔍 筛选</span>';
+html+='<input id="kfSearch" placeholder="搜索SKU/产品名" onkeydown="if(event.key===\'Enter\')onKanbanFilter()" style="padding:6px 10px;border:1px solid #e0e0e0;border-radius:8px;font-size:13px;width:160px">';
+html+='<select id="kfOwner" onchange="onKanbanFilter()" style="padding:6px 10px;border:1px solid #e0e0e0;border-radius:8px;font-size:13px;min-width:100px"><option value="">全部负责人</option></select>';
+html+='<select id="kfPriority" onchange="onKanbanFilter()" style="padding:6px 10px;border:1px solid #e0e0e0;border-radius:8px;font-size:13px"><option value="">全部优先级</option><option value="high">高</option><option value="normal">中</option><option value="low">低</option></select>';
+html+='<button class="btn btn-sm" onclick="onKanbanFilter()" style="background:#667eea;color:#fff;padding:5px 12px;width:auto">🔍</button>';
+html+='<button class="btn btn-outline btn-sm" onclick="clearKanbanFilters()" style="padding:5px 12px">✕ 清除</button>';
+html+='</div>';
+// 看板
+html+='<div style="overflow-x:auto;flex:1;min-height:0"><div class="kanban">';
+STAGES.forEach(function(stg,idx){
+  var col=kb[stg.key]||{items:[],count:0};
+  if(!col.items)col.items=[];
+  html+='<div class="kcol" data-stage="'+stg.key+'" data-stageidx="'+idx+'" ondragover="handleKanbanDragOver(event)" ondragleave="handleKanbanDragLeave(event)" ondrop="handleKanbanDrop(event,\''+stg.key+'\')">';
+  html+='<div class="kcol-h"><div class="t"><div class="i">'+(idx+1)+'</div>'+stg.label+'</div><span class="c" onclick="event.stopPropagation();showStageProducts(\''+stg.key+'\',\''+esc(stg.label)+'\')" title="点击查看所有产品" style="cursor:pointer">'+(col.count||0)+'</span></div>';
+  html+='<div class="kcol-body">';
+  // 过滤无效数据，避免单个异常卡片导致整个看板崩溃
+  var validItems=(col.items||[]).filter(function(p){return p&&typeof p==='object'});
+  if(validItems.length===0){
+    html+='<div class="kcol-empty"><div style="font-size:32px;margin-bottom:8px">📭</div><div>暂无产品</div><div style="font-size:11px;margin-top:4px;color:#bbb">等待推进到此阶段</div></div>';
+  }else{
+    validItems.forEach(function(p,i){
+      try{
+        p.owner_name=(p.owner_name===null||p.owner_name===undefined)?'':String(p.owner_name);
+        p.sku=(p.sku===null||p.sku===undefined)?'':String(p.sku);
+        p.name=(p.name===null||p.name===undefined)?'':String(p.name);
+        p.priority=p.priority||'';p.stage_status=p.stage_status||'';p.sample_status=p.sample_status||'';
+        var overdueClass=(p.sample_due_date&&p.sample_status!=='completed'&&p.sample_due_date<new Date().toISOString().slice(0,10))?' overdue':'';
+        var stuckClass='';
+        var owner=p.owner_name?esc(p.owner_name):'未分配';
+        var pid=(p.id===null||p.id===undefined)?'':p.id;
+        html+='<div class="kcard pri-'+priClass(p.priority)+overdueClass+stuckClass+'" draggable="true" data-pid="'+pid+'" data-stage="'+stg.key+'" data-stageidx="'+idx+'" ondragstart="handleKanbanDragStart(event)" ondragend="handleKanbanDragEnd(event)">';
+        if(p.priority==='high')html+='<div class="pri-badge">高优</div>';
+        var cardOwner=currentUser&&(currentUser.role==='admin'||p.created_by===currentUser.id);
+        html+='<div class="head" onclick="event.stopPropagation();openProductDetail('+pid+')"><div class="icon">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':'📦')+'</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="sku">'+esc(p.sku)+'</div><div class="name">'+esc(p.name)+'</div></div><div class="meta"><span class="pri '+priClass(p.priority)+'">'+priLabel(p.priority)+'</span>'+(p.stage_status==='completed'?'<span style="font-size:10px;background:#e8f5e9;color:#2e7d32;padding:1px 5px;border-radius:3px;font-weight:600">✅ 已完成</span>':'<span style="font-size:10px;background:#fff3e0;color:#e65100;padding:1px 5px;border-radius:3px">⏳ 处理中</span>')+'<span class="sp">👤 '+owner+'</span></div></div>'+(cardOwner?'<button class="kcard-quick" onclick="event.stopPropagation();quickComplete('+pid+',\''+stg.key+'\',\''+(p.supplier_id||'')+'\')" title="完成此阶段">✓</button>':'')+'</div>';
+      }catch(itemErr){
+        console.error('[renderKanban] item render error in stage',stg.key,'index',i,':',itemErr,p);
+      }
+    });
+  }
+  html+='</div></div>';
+});
+// 已终止列
+var failedCol=kb.failed||{items:[],count:0};
+html+='<div class="kcol" data-stage="failed" style="border-top-color:#e03131">';
+html+='<div class="kcol-h"><div class="t"><div class="i" style="background:#ffe0e0;color:#e03131">✕</div>已终止</div><span class="c" onclick="event.stopPropagation();showFailedProducts()" title="点击查看所有已终止产品" style="cursor:pointer">'+(failedCol.count||0)+'</span></div>';
+html+='<div class="kcol-body">';
+var failedItems=(failedCol.items||[]).filter(function(p){return p&&typeof p==='object'});
+if(failedItems.length===0){
+  html+='<div class="kcol-empty"><div style="font-size:32px;margin-bottom:8px">📭</div><div>暂无终止产品</div></div>';
+}else{
+  failedItems.forEach(function(p){
+    try{
+      p.owner_name=(p.owner_name===null||p.owner_name===undefined)?'':String(p.owner_name);
+      p.sku=(p.sku===null||p.sku===undefined)?'':String(p.sku);
+      p.name=(p.name===null||p.name===undefined)?'':String(p.name);
+      var owner=p.owner_name?esc(p.owner_name):'未分配';
+      var pid=(p.id===null||p.id===undefined)?'':p.id;
+      html+='<div class="kcard" data-pid="'+pid+'">';
+      html+='<div class="head" onclick="event.stopPropagation();openProductDetail('+pid+')"><div class="icon">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':'📦')+'</div><div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="sku">'+esc(p.sku)+'</div><div class="name">'+esc(p.name)+'</div></div><div class="meta"><span style="font-size:10px;background:#ffe0e0;color:#c92a2a;padding:1px 5px;border-radius:3px;font-weight:600">🚫 已终止</span><span class="sp">👤 '+owner+'</span></div></div>';
+      if(p.failure_reason)html+='<div style="font-size:11px;color:#c92a2a;background:#fff5f5;padding:6px 8px;border-radius:6px;margin-top:6px;line-height:1.4">'+esc(p.failure_reason)+'</div>';
+      html+='</div>';
+    }catch(itemErr){console.error('[renderKanban] failed item error:',itemErr,p);}
+  });
+}
+html+='</div></div>';
+html+='</div></div>';
+html+='</div>';
+document.getElementById('mainContent').innerHTML=html;
+loadKanbanOwnerOptions();
+console.log('[renderKanban] end OK');
+}catch(e){console.error('[renderKanban] error:',e);throw e;}
+}
+
+// 看板筛选
+function onKanbanFilter(){
+var o=document.getElementById('kfOwner');if(o)kanbanFilters.owner_name=o.value;
+var p=document.getElementById('kfPriority');if(p)kanbanFilters.priority=p.value;
+var ss=document.getElementById('kfSearch');if(ss)kanbanFilters.search=ss.value.trim();
+renderKanban();
+}
+function clearKanbanFilters(){
+kanbanFilters={owner_name:'',priority:'',search:''};
+var o=document.getElementById('kfOwner');if(o)o.value='';
+var p=document.getElementById('kfPriority');if(p)p.value='';
+var ss=document.getElementById('kfSearch');if(ss)ss.value='';
+renderKanban();
+}
+// 公告栏管理
+function openAnnouncementModal(id,title,content){
+  var isEdit=!!id;
+  var t=title||'';
+  var c=content||'';
+  var html='<div class="modal-h">'+(isEdit?'编辑公告':'发布公告')+'<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+  html+='<div class="form-row single"><div class="form-item"><label>标题（选填）</label><input id="annTitle" value="'+esc(t)+'" placeholder="请输入公告标题" maxlength="100"></div></div>';
+  html+='<div class="form-row single"><div class="form-item"><label>内容</label><textarea id="annContent" rows="4" placeholder="请输入公告内容" maxlength="500">'+esc(c)+'</textarea></div></div>';
+  html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveAnnouncement('+(id||'null')+')">'+(isEdit?'保存':'发布')+'</button></div></div>';
+  showModal(html);
+}
+async function saveAnnouncement(id){
+  var title=document.getElementById('annTitle').value.trim();
+  var content=document.getElementById('annContent').value.trim();
+  if(!content){toast('请填写公告内容','warning');return}
+  var url=id?'/api/announcements/'+id:'/api/announcements';
+  var method=id?'PUT':'POST';
+  await api(url,{method:method,body:JSON.stringify({title:title,content:content,is_active:true})});
+  closeModal();
+  toast(id?'公告已更新':'公告已发布');
+  renderKanban();
+}
+function editAnnouncement(id){
+  var a=(window.kanbanAnnouncements||{})[id];
+  if(!a){toast('公告数据不存在','error');return}
+  openAnnouncementModal(id,a.title||'',a.content||'');
+}
+async function deleteAnnouncement(id){
+  if(!confirm('确定删除这条公告吗？'))return;
+  await api('/api/announcements/'+id,{method:'DELETE'});
+  toast('公告已删除');
+  renderKanban();
+}
+function formatDateTime(s){
+  if(!s)return'';
+  try{
+    var d=new Date(s.replace(/-/g,'/'));
+    if(isNaN(d.getTime()))return s;
+    return d.getFullYear()+'-'+(d.getMonth()+1).toString().padStart(2,'0')+'-'+d.getDate().toString().padStart(2,'0')+' '+d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+  }catch(e){return s}
+}
+// 列数字点击：展示该阶段所有产品
+async function showStageProducts(stageKey,stageLabel){
+try{
+var r=await api('/api/products?page=1&page_size=100&stage='+stageKey);
+var html='<div class="modal-h">📋 '+esc(stageLabel)+' ('+r.total+')<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+if(r.items.length===0){html+='<div style="text-align:center;color:#ccc;padding:24px">暂无产品</div>'}
+else{
+var showSupplierInStage=stageKey!=='selection';
+html+='<table><tr><th>SKU</th><th>产品名称</th><th>负责人</th>'+(showSupplierInStage?'<th>供应商</th>':'')+'<th>优先级</th></tr>';
+r.items.forEach(function(p){html+='<tr onclick="closeModal();openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td>'+(showSupplierInStage?'<td>'+esc(p.supplier_name||'-')+'</td>':'')+'<td><span class="pri '+priClass(p.priority)+'">'+priLabel(p.priority)+'</span></td></tr>'});
+html+='</table>';
+}
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+// 卡片快捷完成
+// 展开/折叠预警
+function toggleAllAlerts(btn){
+var extras=document.getElementById('alertExtras');
+if(!extras)return;
+if(extras.style.display==='none'){
+if(!extras.innerHTML){
+var a=dashAlerts.slice(5);
+var h='';
+a.forEach(function(x){
+var cls,icon,label;
+if(x.type==='sample_overdue'){cls='danger';icon='🔴';label='已逾期';}
+else if(x.type==='sample_deadline'){cls='warning';icon='🟡';label='即将到期';}
+else if(x.type==='review_stuck'){cls='info';icon='🟠';label='审核滞留';}
+else{cls='muted';icon='⚪';label='停滞';}
+var stg=STAGES.find(function(s){return s.key===x.current_stage;});
+var stageLabel=stg?stg.label:'';
+h+='<div class="alert-item '+cls+'" onclick="openProductDetail('+x.product_id+')">';
+h+='<span class="alert-icon">'+icon+'</span>';
+h+='<div class="alert-body">';
+h+='<div class="alert-title">'+esc(x.name)+'<span class="alert-sku">'+esc(x.sku)+'</span></div>';
+h+='<div class="alert-meta">';
+h+='<span class="alert-tag '+cls+'">'+label+'</span>';
+h+=' '+(x.due_date?esc(x.due_date):'');
+if(x.message)h+=' <span style="color:#e03131;font-weight:600">'+esc(x.message)+'</span>';
+if(stageLabel)h+=' <span class="alert-stage">📋 '+stageLabel+'</span>';
+h+=' <span class="alert-owner">👤 '+esc((x||{}).owner_name||'-')+'</span>';
+h+='</div></div></div>';
+});
+extras.innerHTML=h;
+}
+extras.style.display='block';
+btn.innerHTML='收起 ▲';
+}else{
+extras.style.display='none';
+btn.innerHTML='展开全部 '+dashAlerts.length+' 条 ▼';
+}
+}
+
+async function quickComplete(pid,stageKey,supplierId){
+if(stageKey==='supplier_assignment' && !supplierId){
+  toast('请先选择供应商后再完成此阶段','warning');
+  return;
+}
+try{
+await api('/api/products/'+pid+'/stage',{method:'PUT',body:JSON.stringify({stage:stageKey,status:'completed',remark:'看板快捷完成'})});
+var s=STAGES.find(function(x){return x.key===stageKey});
+toast(s?s.label+' 已完成':stageKey+' 已完成');
+renderKanban();
+}catch(e){toast(e.message,'error')}
+}
+async function loadKanbanOwnerOptions(){
+try{var owners=await api('/api/dashboard/owner_names');var sel=document.getElementById('kfOwner');if(sel){sel.innerHTML='<option value="">全部负责人</option>';owners.forEach(function(n){sel.innerHTML+='<option value="'+esc(n)+'">'+esc(n)+'</option>'});}}catch(e){}}
+// 全部/审核通过/不通过产品列表
+async function showAllProducts(){
+try{
+var r=await api('/api/products?page=1&page_size=100');
+var html='<div class="modal-h">📦 全部产品 ('+r.total+')<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+if(r.items.length===0){html+='<div style="text-align:center;color:#ccc;padding:24px">暂无产品</div>'}
+else{
+html+='<table><tr><th>SKU</th><th>产品名称</th><th>负责人</th><th>供应商</th><th>阶段</th></tr>';
+r.items.forEach(function(p){html+='<tr onclick="closeModal();openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td><td>'+esc(p.supplier_name||'-')+'</td><td>'+esc(p.stage_label||'')+'</td></tr>'});
+html+='</table>';
+}
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+async function showArchivedProducts(){
+try{
+var r=await api('/api/products?page=1&page_size=100&archived=1');
+var html='<div class="modal-h">🏁 已完成归档产品 ('+r.total+')<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+if(r.items.length===0){html+='<div style="text-align:center;color:#ccc;padding:24px">暂无归档产品</div>'}
+else{
+html+='<table><tr><th>SKU</th><th>产品名称</th><th>负责人</th><th>供应商</th><th>阶段</th></tr>';
+r.items.forEach(function(p){html+='<tr onclick="closeModal();openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td><td>'+esc(p.supplier_name||'-')+'</td><td>'+esc(p.stage_label||'')+'</td></tr>'});
+html+='</table>';
+}
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+async function showRejectedProducts(){
+try{
+var r=await api('/api/products?page=1&page_size=100&platform_review_status=rejected');
+var html='<div class="modal-h">❌ 审核不通过产品 ('+r.total+')<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+if(r.items.length===0){html+='<div style="text-align:center;color:#ccc;padding:24px">暂无审核不通过的产品</div>'}
+else{
+html+='<table><tr><th>SKU</th><th>产品名称</th><th>负责人</th><th>供应商</th><th>阶段</th></tr>';
+r.items.forEach(function(p){html+='<tr onclick="closeModal();openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td><td>'+esc(p.supplier_name||'-')+'</td><td>'+esc(p.stage_label||'')+'</td></tr>'});
+html+='</table>';
+}
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+async function showApprovedProducts(){
+try{
+var r=await api('/api/products?page=1&page_size=100&platform_review_status=approved');
+var html='<div class="modal-h">✅ 审核通过产品 ('+r.total+')<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+if(r.items.length===0){html+='<div style="text-align:center;color:#ccc;padding:24px">暂无审核通过的产品</div>'}
+else{
+html+='<table><tr><th>SKU</th><th>产品名称</th><th>负责人</th><th>供应商</th><th>阶段</th></tr>';
+r.items.forEach(function(p){html+='<tr onclick="closeModal();openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td><td>'+esc(p.supplier_name||'-')+'</td><td>'+esc(p.stage_label||'')+'</td></tr>'});
+html+='</table>';
+}
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+async function showFailedProducts(){
+try{
+var r=await api('/api/products?page=1&page_size=100&failed=1');
+var html='<div class="modal-h">🚫 已终止产品 ('+r.total+')<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+if(r.items.length===0){html+='<div style="text-align:center;color:#ccc;padding:24px">暂无已终止产品</div>'}
+else{
+html+='<table><tr><th>SKU</th><th>产品名称</th><th>负责人</th><th>终止阶段</th><th>终止原因</th></tr>';
+r.items.forEach(function(p){html+='<tr onclick="closeModal();openProductDetail('+p.id+')"><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td>'+esc((p||{}).owner_name||'-')+'</td><td>'+esc(p.stage_label||'')+'</td><td style="color:#c92a2a">'+esc(p.failure_reason||'')+'</td></tr>'});
+html+='</table>';
+}
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+// 看板拖拽
+var kanbanDragData=null;
+function handleKanbanDragStart(e){
+var card=e.target.closest('.kcard');
+if(!card)return;
+kanbanDragData={pid:card.dataset.pid,fromStage:card.dataset.stage};
+e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',card.dataset.pid);
+setTimeout(function(){card.classList.add('dragging')},0);
+}
+function handleKanbanDragEnd(e){
+var card=e.target.closest('.kcard');if(card)card.classList.remove('dragging');
+document.querySelectorAll('.kcol').forEach(function(c){c.classList.remove('drop-target')});
+kanbanDragData=null;
+}
+function handleKanbanDragOver(e){e.preventDefault();e.stopPropagation();
+var col=e.target.closest('.kcol');if(col)col.classList.add('drop-target');
+}
+function handleKanbanDragLeave(e){
+var col=e.target.closest('.kcol');if(col&&!col.contains(e.relatedTarget))col.classList.remove('drop-target');
+}
+async function handleKanbanDrop(e,toStage){
+e.preventDefault();e.stopPropagation();
+var col=e.target.closest('.kcol');if(col)col.classList.remove('drop-target');
+if(!kanbanDragData){return}
+var pid=parseInt(kanbanDragData.pid);
+var fromStage=kanbanDragData.fromStage;
+if(fromStage===toStage)return;
+// 终止列不支持拖入，需通过详情页填写原因
+if(toStage==='failed'){toast('请打开产品详情，使用「标记终止」按钮','warning');kanbanDragData=null;return;}
+// 只有当前阶段完成才能拖到下一个阶段，或往前拖回
+var fromIdx=STAGES.findIndex(function(s){return s.key===fromStage});
+var toIdx=STAGES.findIndex(function(s){return s.key===toStage});
+try{
+// 获取产品状态
+var p=await api('/api/products/'+pid);
+if(toIdx===fromIdx+1&&p.stage_status==='completed'){
+// 推进到下一阶段
+await api('/api/products/'+pid+'/stage',{method:'PUT',body:JSON.stringify({stage:toStage,status:'in_progress',remark:'看板拖拽推进'})});
+toast('已推进到 '+STAGES[toIdx].label);
+}else if(toIdx<fromIdx){
+// 往回拖，记录阶段历史并回退
+await api('/api/products/'+pid+'/stage',{method:'PUT',body:JSON.stringify({stage:toStage,status:'in_progress',remark:'看板拖拽回退'})});
+toast('已移回 '+STAGES[toIdx].label);
+}else if(toIdx>fromIdx+1){
+toast('不能跳过中间阶段，请按顺序推进','warning');return;
+}else{
+toast('请先完成当前阶段再推进','warning');return;
+}
+renderKanban();
+}catch(e){toast(e.message,'error')}
+kanbanDragData=null;
+}
+
+// ===== 产品管理 =====
+var productPage=1,selectedIds=[];
+function renderProducts(){
+var html='<div class="products-page">';
+html+='<div class="page-h"><h2>📦 产品管理</h2><div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="openImportProducts()">📤 导入Excel</button><button class="btn btn-outline btn-sm" onclick="exportProducts()">📥 导出Excel</button></div></div>';
+html+='<div class="card search-card"><div class="search-bar"><input id="prodSearch" placeholder="搜索SKU/名称"><select id="prodStage"><option value="">全部阶段</option>';STAGES.forEach(function(s){html+='<option value="'+s.key+'">'+s.label+'</option>'});html+='</select><select id="prodPri"><option value="">全部优先级</option><option value="high">高</option><option value="normal">中</option><option value="low">低</option></select><select id="prodSupplier"><option value="">全部供应商</option></select><select id="prodArchived"><option value="0">进行中</option><option value="1">已归档</option><option value="all">全部(含归档)</option></select><select id="prodFailed"><option value="0">正常</option><option value="1">已终止</option><option value="all">全部</option></select><button class="btn btn-sm" style="background:#667eea;color:#fff;width:auto" onclick="loadProducts(1)">🔍 搜索</button></div></div>';
+html+='<div class="card table-card"><div id="batchBar" class="batch-bar" style="display:none"></div><div id="productTable"></div><div id="productPager" class="pagination"></div></div>';
+html+='</div>';
+document.getElementById('mainContent').innerHTML=html;
+selectedIds=[];
+loadSupplierOptions();
+loadProducts(1);
+}
+async function loadProducts(page){productPage=page;var q=new URLSearchParams({page:page,page_size:50});var s=document.getElementById('prodSearch');if(s&&s.value)q.set('search',s.value);var st=document.getElementById('prodStage');if(st&&st.value)q.set('stage',st.value);var pr=document.getElementById('prodPri');if(pr&&pr.value)q.set('priority',pr.value);var sp=document.getElementById('prodSupplier');if(sp&&sp.value)q.set('supplier_id',sp.value);var ar=document.getElementById('prodArchived');if(ar)q.set('archived',ar.value);var fd=document.getElementById('prodFailed');if(fd)q.set('failed',fd.value);
+var r=await api('/api/products?'+q.toString());
+var html='<table><tr><th><input type="checkbox" id="selectAll" onchange="toggleSelectAll(this)" title="全选"></th><th>SKU</th><th>产品名称</th><th>阶段</th><th>供应商</th><th>审核</th><th>负责人</th><th>优先级</th><th>创建时间</th></tr>';
+r.items.forEach(function(p){var checked=selectedIds.indexOf(p.id)>=0?' checked':'';var reviewBadge=p.platform_review_status==='approved'?'<span style="color:#2f9e44">✅</span>':p.platform_review_status==='rejected'?'<span style="color:#e03131">❌</span>':'<span style="color:#999">⏳</span>';var stageBadge=p.is_failed?'<span style="font-size:10px;background:#ffe0e0;color:#c92a2a;padding:1px 6px;border-radius:3px;font-weight:600">🚫 已终止</span> '+esc(p.stage_label||''):esc(p.stage_label||'');html+='<tr><td><input type="checkbox" class="rowCheck" data-pid="'+p.id+'" '+checked+' onclick="event.stopPropagation()" onchange="updateSelection()"></td><td onclick="openProductDetail('+p.id+')">'+esc(p.sku)+'</td><td onclick="openProductDetail('+p.id+')">'+esc(p.name)+'</td><td onclick="openProductDetail('+p.id+')">'+stageBadge+'</td><td onclick="openProductDetail('+p.id+')">'+esc(p.supplier_name||'-')+'</td><td onclick="openProductDetail('+p.id+')">'+reviewBadge+'</td><td onclick="openProductDetail('+p.id+')">'+esc((p||{}).owner_name||'-')+'</td><td onclick="openProductDetail('+p.id+')"><span class="pri '+priClass(p.priority)+'">'+priLabel(p.priority)+'</span></td><td onclick="openProductDetail('+p.id+')" style="font-size:11px;color:#999">'+esc((p.created_at||'').substring(0,16))+'</td></tr>'});
+if(r.items.length===0)html+='<tr><td colspan="9" style="text-align:center;color:#ccc;padding:20px">暂无产品</td></tr>';
+html+='</table>';
+document.getElementById('productTable').innerHTML=html;
+var totalPages=Math.ceil(r.total/r.page_size);
+var ph='<span>共 '+r.total+' 条</span>';
+if(totalPages>1){ph+='<button '+(page<=1?'disabled':'')+' onclick="loadProducts('+(page-1)+')">上一页</button>';ph+='<span>'+page+'/'+totalPages+'</span>';ph+='<button '+(page>=totalPages?'disabled':'')+' onclick="loadProducts('+(page+1)+')">下一页</button>'}
+document.getElementById('productPager').innerHTML=ph;
+updateBatchBar();
+}
+// 批量操作
+function toggleSelectAll(el){
+var cbs=document.querySelectorAll('.rowCheck');
+cbs.forEach(function(cb){cb.checked=el.checked});
+updateSelection();
+}
+function updateSelection(){
+selectedIds=[];
+var cbs=document.querySelectorAll('.rowCheck');
+cbs.forEach(function(cb){if(cb.checked)selectedIds.push(parseInt(cb.dataset.pid))});
+document.getElementById('selectAll').checked=cbs.length>0&&selectedIds.length===cbs.length;
+updateBatchBar();
+}
+function updateBatchBar(){
+var bar=document.getElementById('batchBar');if(!bar)return;
+if(selectedIds.length===0){bar.style.display='none';return}
+bar.style.display='flex';
+bar.innerHTML='<span class="count">已选 '+selectedIds.length+' 项</span> | ';
+bar.innerHTML+='<input id="btOwner" placeholder="负责人"> <button class="btn btn-outline btn-sm" onclick="doBatchAssign()">分配负责人</button> | ';
+bar.innerHTML+='<select id="btStage">';STAGES.forEach(function(s){bar.innerHTML+='<option value="'+s.key+'">'+s.label+'</option>'});bar.innerHTML+='</select> <button class="btn btn-outline btn-sm" onclick="doBatchAdvance()">批量推进</button> | ';
+bar.innerHTML+='<select id="btPri"><option value="">设置优先级</option><option value="high">高</option><option value="normal">中</option><option value="low">低</option></select> <button class="btn btn-outline btn-sm" onclick="doBatchPriority()">设置</button> | ';
+bar.innerHTML+='<button class="btn btn-outline btn-sm" onclick="doBatchArchive()">📦 批量归档</button> ';
+bar.innerHTML+='<button class="btn btn-sm btn-danger" onclick="doBatchDelete()">🗑 批量删除</button>';
+}
+async function doBatchAssign(){
+var owner=document.getElementById('btOwner').value.trim();if(!owner){toast('请输入负责人','warning');return}
+await doBatch('assign_owner',{owner_name:owner});
+}
+async function doBatchAdvance(){
+var stage=document.getElementById('btStage').value;
+await doBatch('advance_stage',{stage:stage});
+}
+async function doBatchArchive(){await doBatch('archive',{})}
+async function doBatchDelete(){
+if(!confirm('确定要删除选中的 '+selectedIds.length+' 个产品吗？此操作将移到回收站。'))return;
+await doBatch('delete',{});
+}
+async function doBatchPriority(){
+var pri=document.getElementById('btPri').value;if(!pri){toast('请选择优先级','warning');return}
+await doBatch('set_priority',{priority:pri});
+}
+async function doBatch(action,extra){
+try{var body=Object.assign({ids:selectedIds,action:action},extra);
+var r=await api('/api/products/batch',{method:'PUT',body:JSON.stringify(body)});
+toast(r.message);selectedIds=[];loadProducts(productPage);
+}catch(e){toast(e.message,'error')}
+}
+// Excel导出
+async function exportProducts(){
+try{
+var q=new URLSearchParams();
+var s=document.getElementById('prodSearch');if(s&&s.value)q.set('search',s.value);
+var st=document.getElementById('prodStage');if(st&&st.value)q.set('stage',st.value);
+var pr=document.getElementById('prodPri');if(pr&&pr.value)q.set('priority',pr.value);
+var sp=document.getElementById('prodSupplier');if(sp&&sp.value)q.set('supplier_id',sp.value);
+var ar=document.getElementById('prodArchived');if(ar)q.set('archived',ar.value);
+var url=API+'/api/products/export';if(q.toString())url+='?'+q.toString();
+var res=await fetch(url,{headers:{'Authorization':'Bearer '+token}});
+if(!res.ok){var e=await res.json().catch(function(){return{}});toast(e.detail||'导出失败','error');return}
+var blob=await res.blob();
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='产品报表_'+new Date().toISOString().slice(0,10)+'.xlsx';
+a.click();URL.revokeObjectURL(a.href);toast('导出成功');
+}catch(e){toast('导出失败: '+e.message,'error')}
+}
+function openImportProducts(){
+var html='<div class="modal-h">📤 导入Excel<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b"><div style="font-size:13px;color:#888;margin-bottom:12px">Excel列顺序: SKU | 名称 | 分类 | 负责人 | 优先级(高/中/低) | 备注</div><div class="import-zone" id="importZone" onclick="document.getElementById(\'importFile\').click()"><div class="icon">📁</div><div class="hint">点击选择 .xlsx 文件</div><div id="importResult"></div></div><input type="file" id="importFile" accept=".xlsx" style="display:none" onchange="previewImport(this)"><div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" id="importBtn" onclick="doImport()" disabled>确认导入</button></div></div>';
+showModal(html);
+}
+var importFileData=null;
+function previewImport(input){
+importFileData=input.files[0];
+var zone=document.getElementById('importZone');
+if(importFileData){zone.querySelector('.hint').textContent='已选择: '+importFileData.name;zone.style.borderColor='#2f9e44';
+document.getElementById('importBtn').disabled=false;document.getElementById('importResult').innerHTML='<div class="result" style="color:#388e3c">✅ 点击确认导入</div>'}
+}
+async function doImport(){
+if(!importFileData){toast('请选择文件','warning');return}
+var btn=document.getElementById('importBtn');btn.disabled=true;btn.textContent='导入中...';
+var fd=new FormData();fd.append('file',importFileData);
+try{var res=await fetch(API+'/api/products/import',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd});
+var r=await res.json();if(!res.ok)throw new Error(r.detail||'导入失败');
+document.getElementById('importResult').innerHTML='<div class="result" style="color:#388e3c">✅ '+r.message+'</div>';
+toast(r.message);setTimeout(function(){closeModal();navigate('products')},1500)}catch(e){toast(e.message,'error');btn.disabled=false;btn.textContent='确认导入'}
+}
+async function loadSuppliers(){try{var ss=await api('/api/suppliers');suppliers=ss}catch(e){}}
+async function loadSupplierOptions(){
+var ss=await api('/api/suppliers');suppliers=ss;
+var sel=document.getElementById('prodSupplier');if(sel){ss.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=s.name;sel.appendChild(o)})}
+}
+
+// ===== 供应商管理 =====
+async function renderSuppliers(){
+var ss=await api('/api/suppliers');suppliers=ss;
+var html='<div class="table-page"><div class="page-h"><h2>🏭 供应商管理</h2></div><button class="btn btn-primary btn-add" onclick="openSupplierEdit()" style="margin-bottom:18px"><span style="font-size:20px">+</span><span>新增供应商</span></button><div class="card table-card"><div class="table-scroll-body"><table><tr><th>名称</th><th>评分</th><th>联系人</th><th>电话</th><th>邮箱</th><th>操作</th></tr>';
+ss.forEach(function(s){html+='<tr><td>'+esc(s.name)+'</td><td onclick="event.stopPropagation()"><span class="stars readonly">'+renderStars(s.score||0)+'</span> <a href="#" onclick="event.preventDefault();openScoreSupplier('+s.id+',\''+esc(s.name)+'\','+(s.score||0)+',\''+esc(s.score_remark||'')+'\')" style="font-size:11px;color:#667eea">评分</a></td><td>'+esc(s.contact_person||'-')+'</td><td>'+esc(s.phone||'-')+'</td><td>'+esc(s.email||'-')+'</td><td><button class="btn btn-outline btn-sm" onclick="openSupplierEdit('+s.id+')">编辑</button> <button class="btn btn-danger btn-sm" onclick="deleteSupplier('+s.id+')">删除</button></td></tr>'});
+if(ss.length===0)html+='<tr><td colspan="6" style="text-align:center;color:#ccc;padding:20px">暂无供应商</td></tr>';
+html+='</table></div></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+function renderStars(score){
+var s='';for(var i=1;i<=5;i++){s+='<span class="star'+(i<=score?' active':'')+'">★</span>'}if(score>0)s+=' <small>('+score+'/5)</small>';return s;
+}
+function openScoreSupplier(sid,name,score,remark){
+var html='<div class="modal-h">供应商评分 - '+esc(name)+'<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b"><div class="form-row single"><div class="form-item"><label>评分 (0-5星)</label><div class="stars" id="scoreStars">';for(var i=1;i<=5;i++){html+='<span class="star'+(i<=score?' active':'')+'" data-v="'+i+'" onclick="setScoreStar(this,'+i+')">★</span>'}html+='</div></div></div><div class="form-row single"><div class="form-item"><label>评分备注</label><textarea id="scoreRemark" rows="2">'+esc(remark||'')+'</textarea></div></div><div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveSupplierScore('+sid+')">保存评分</button></div></div>';
+showModal(html);
+window._scoreVal=score;
+}
+function setScoreStar(el,v){window._scoreVal=v;var stars=document.querySelectorAll('#scoreStars .star');stars.forEach(function(s,i){if(i<v)s.classList.add('active');else s.classList.remove('active')})}
+async function saveSupplierScore(sid){
+var score=window._scoreVal||0;
+var remark=document.getElementById('scoreRemark').value.trim();
+try{await api('/api/suppliers/'+sid+'/score',{method:'PUT',body:JSON.stringify({score:score,remark:remark})});closeModal();toast('评分已更新');navigate('suppliers')}catch(e){toast(e.message,'error')}
+}
+
+// ===== 用户管理 =====
+async function renderUsers(){
+var us=await api('/api/users');
+var html='<div class="table-page"><div class="page-h" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><h2 style="margin:0">👥 用户管理</h2><div class="page-sub" style="font-size:13px;color:#888;margin-top:4px">管理系统登录账号；删除后可在「用户回收站」中恢复</div></div><div style="display:flex;gap:10px"><button class="btn btn-primary btn-add" onclick="openAddUser()"><span style="font-size:20px">+</span><span>新增用户</span></button></div></div><div class="card table-card"><div class="table-scroll-body"><table><tr><th>用户ID</th><th>用户名</th><th>真实姓名</th><th>角色</th><th>状态</th><th>创建时间</th><th>操作</th></tr>';
+us.forEach(function(u){
+  var disabledSelf=(u.id===currentUser.id)?'disabled title="不能修改自己"':'';
+  var disabledRoot=(u.id===1)?'disabled title="系统管理员不可修改"':'';
+  var roleSelect='<select class="role-select" onchange="updateUserRole('+u.id+',this.value)" '+disabledSelf+disabledRoot+'><option value="user" '+(u.role==='user'?'selected':'')+'>用户</option><option value="admin" '+(u.role==='admin'?'selected':'')+'>管理员</option></select>';
+  var statusSelect='<select class="status-select" onchange="updateUserStatus('+u.id+',this.value==\'1\')" '+disabledSelf+disabledRoot+'><option value="1" '+(u.is_active?'selected':'')+'>正常</option><option value="0" '+(u.is_active?'':'selected')+'>禁用</option></select>';
+  var canDel=(u.id!==currentUser.id && u.role!=='admin' && u.id!==1)?'':'disabled title="不能删除自己、管理员或系统管理员"';
+  var delBtn='<button class="btn btn-danger btn-sm" onclick="deleteUser('+u.id+',\''+esc(u.username).replace(/\'/g,'\\\'')+'\',\''+esc(u.display_name).replace(/\'/g,'\\\'')+'\')" '+canDel+'><span>🗑</span><span>删除</span></button>';
+  html+='<tr><td style="font-size:11px;color:#999">#'+u.id+'</td><td>'+esc(u.username)+'</td><td>'+esc(u.display_name)+'</td><td>'+roleSelect+'</td><td>'+statusSelect+'</td><td style="font-size:11px;color:#999">'+esc((u.created_at||'').substring(0,16))+'</td><td>'+delBtn+'</td></tr>';
+});
+html+='</table></div></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+async function updateUserRole(uid,role){
+try{await api('/api/users/'+uid+'/role',{method:'PUT',body:JSON.stringify({role:role})});toast('角色已更新');renderUsers();}catch(e){toast(e.message,'error');renderUsers();}
+}
+async function updateUserStatus(uid,isActive){
+try{await api('/api/users/'+uid+'/status',{method:'PUT',body:JSON.stringify({is_active:isActive})});toast('状态已更新');renderUsers();}catch(e){toast(e.message,'error');renderUsers();}
+}
+async function deleteUser(uid,username,displayName){
+var name=displayName||username||'该用户';
+if(!confirm('⚠️ 确定要删除用户「'+name+'」吗？\n\n删除后该账号将无法登录，但可以在「用户回收站」中恢复。'))return;
+try{await api('/api/users/'+uid,{method:'DELETE'});toast('用户已移至回收站');renderUsers();}catch(e){toast(e.message,'error');renderUsers();}
+}
+async function renderLoginLogs(){
+var logs=await api('/api/login_logs');
+var html='<div class="table-page"><div class="page-h"><h2>📋 登录日志</h2></div><div class="card table-card"><div class="table-scroll-body"><table><tr><th>用户</th><th>角色</th><th>IP 地址</th><th>浏览器</th><th>登录时间</th></tr>';
+if(logs.length===0){
+  html+='<tr><td colspan="5" style="text-align:center;color:#999;padding:30px">暂无登录记录</td></tr>';
+}else{
+  logs.forEach(function(l){
+    var ua=(l.user_agent||'').replace(/</g,'&lt;').substring(0,60);
+    html+='<tr><td>'+esc(l.display_name||l.username)+'</td><td>'+(l.role==='admin'?'管理员':'用户')+'</td><td>'+esc(l.ip_address||'-')+'</td><td title="'+esc(l.user_agent||'')+'">'+ua+(l.user_agent&&l.user_agent.length>60?'...':'')+'</td><td style="font-size:11px;color:#999">'+esc((l.login_at||'').substring(0,16))+'</td></tr>';
+  });
+}
+html+='</table></div></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+async function renderUserTrash(){
+var us=await api('/api/users/trash');
+var html='<div class="table-page"><div class="page-h" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px"><div><h2 style="margin:0">🗑 用户回收站</h2><div class="page-sub" style="font-size:13px;color:#888;margin-top:4px">已删除的用户可恢复；彻底删除后无法找回</div></div><button class="btn btn-outline" onclick="navigate(\'users\')"><span>👥</span><span>返回用户管理</span></button></div><div class="card table-card"><div class="table-scroll-body"><table><tr><th>用户名</th><th>真实姓名</th><th>角色</th><th>状态</th><th>删除时间</th><th>操作</th></tr>';
+if(us.length===0){
+  html+='<tr><td colspan="6" style="text-align:center;color:#999;padding:40px"><div style="font-size:36px;margin-bottom:10px">🗑</div><div>回收站是空的</div></td></tr>';
+}else{
+  us.forEach(function(u){
+    var roleText=u.role==='admin'?'管理员':'用户';
+    var statusText=u.is_active?'正常':'禁用';
+    html+='<tr><td>'+esc(u.username)+'</td><td>'+esc(u.display_name)+'</td><td>'+roleText+'</td><td>'+statusText+'</td><td style="font-size:11px;color:#999">'+esc((u.deleted_at||'').substring(0,16))+'</td><td><div style="display:flex;gap:8px"><button class="btn btn-primary btn-sm" onclick="restoreUser('+u.id+',\''+esc(u.display_name||u.username).replace(/\'/g,'\\\'')+'\')">↩ 恢复</button><button class="btn btn-danger btn-sm" onclick="purgeUser('+u.id+',\''+esc(u.display_name||u.username).replace(/\'/g,'\\\'')+'\')">❌ 彻底删除</button></div></td></tr>';
+  });
+}
+html+='</table></div></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+async function restoreUser(uid,name){
+if(!confirm('确定要恢复用户「'+name+'」吗？恢复后该账号可正常登录。'))return;
+try{await api('/api/users/'+uid+'/restore',{method:'PUT'});toast('用户已恢复');renderUserTrash();}catch(e){toast(e.message,'error');renderUserTrash();}
+}
+async function purgeUser(uid,name){
+if(!confirm('⚠️ 彻底删除用户「'+name+'」？\n\n此操作不可恢复，请谨慎操作！'))return;
+try{await api('/api/users/'+uid+'/purge',{method:'DELETE'});toast('用户已彻底删除');renderUserTrash();}catch(e){toast(e.message,'error');renderUserTrash();}
+}
+// ===== 新增产品 =====
+var uploadedImgUrl='';
+function openAddProduct(){uploadedImgUrl='';
+var isAdmin=currentUser&&currentUser.role==='admin';
+var ownerDefault=(currentUser&&currentUser.display_name)||(currentUser&&currentUser.username)||'';
+var ownerPlaceholder=isAdmin?'请输入负责人姓名':'仅可填写自己的用户名或真实姓名';
+var ownerHint=isAdmin?'':'<div style="font-size:11px;color:#888;margin-top:4px">非管理员只能填写：'+esc(currentUser.username)+' / '+esc(currentUser.display_name||currentUser.username)+'</div>';
+var html='<div class="modal-h">新增产品<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b"><div class="form-row"><div class="form-item"><label>SKU</label><input id="afSku" placeholder="留空自动生成"></div><div class="form-item"><label>优先级</label><select id="afPri"><option value="normal">中</option><option value="high">高</option><option value="low">低</option></select></div></div><div class="form-row single"><div class="form-item"><label>产品名称 *</label><input id="afName" placeholder="请输入产品名称"></div></div><div class="form-row"><div class="form-item"><label>分类</label><input id="afCat" placeholder="如: 家居、服饰"></div><div class="form-item"><label>负责人 *</label><input id="afOwner" value="'+esc(ownerDefault)+'" placeholder="'+ownerPlaceholder+'">'+ownerHint+'</div></div><div class="form-row single"><div class="form-item"><label>产品图片</label><div class="upload-zone" id="uploadZone" onclick="document.getElementById(\'afFile\').click()" ondragover="handleDragOver(event)" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)"><div class="txt"><span>📷</span>点击或拖拽图片到此处</div></div><input type="file" id="afFile" accept="image/*" style="display:none" onchange="previewUpload()"></div></div><div class="form-row single"><div class="form-item"><label>备注</label><textarea id="afRemark" rows="2"></textarea></div></div><div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveProduct()">保存</button></div></div>';
+showModal(html);
+}
+var dragCounter=0;
+function handleDragOver(e){e.preventDefault();e.stopPropagation()}
+function handleDragEnter(e){e.preventDefault();e.stopPropagation();dragCounter++;document.getElementById('uploadZone').classList.add('drag-over')}
+function handleDragLeave(e){e.preventDefault();e.stopPropagation();dragCounter--;if(dragCounter<=0){dragCounter=0;document.getElementById('uploadZone').classList.remove('drag-over')}}
+function handleDrop(e){e.preventDefault();e.stopPropagation();dragCounter=0;document.getElementById('uploadZone').classList.remove('drag-over');var files=e.dataTransfer.files;if(files.length>0){document.getElementById('afFile').files=files;previewUpload()}}
+function previewUpload(){
+var file=document.getElementById('afFile').files[0];
+if(!file)return;
+var reader=new FileReader();
+reader.onload=function(e){
+var zone=document.getElementById('uploadZone');
+zone.classList.add('has-img');
+zone.innerHTML='<img src="'+e.target.result+'"><div class="txt"><span>📷</span>点击更换图片</div>';
+};
+reader.readAsDataURL(file);
+}
+function compressImage(file,maxWidth,quality){
+return new Promise(function(resolve,reject){
+var img=new Image(),reader=new FileReader();
+reader.onload=function(e){
+img.src=e.target.result;
+img.onload=function(){
+var canvas=document.createElement('canvas');
+var w=img.width,h=img.height;
+if(w>maxWidth){h=Math.round(h*maxWidth/w);w=maxWidth;}
+canvas.width=w;canvas.height=h;
+var ctx=canvas.getContext('2d');
+ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);
+ctx.drawImage(img,0,0,w,h);
+var outType=file.type==='image/png'?'image/png':'image/jpeg';
+var outName=file.name.replace(/\.[^.]+$/,'')+(outType==='image/png'?'.png':'.jpg');
+canvas.toBlob(function(blob){
+if(!blob)return reject(new Error('图片压缩失败'));
+resolve(new File([blob],outName,{type:outType,lastModified:Date.now()}));
+},outType,quality);
+};
+img.onerror=function(){reject(new Error('图片加载失败'));}
+};
+reader.onerror=function(){reject(new Error('图片读取失败'));}
+reader.readAsDataURL(file);
+});
+}
+async function uploadImage(file){
+var controller=new AbortController();
+var timeoutId=setTimeout(function(){controller.abort();},30000);
+try{
+var f=new FormData();f.append('file',file);
+var res=await fetch(API+'/api/upload',{method:'POST',headers:{'Authorization':'Bearer '+token},body:f,signal:controller.signal});
+clearTimeout(timeoutId);
+if(!res.ok){var e=await res.json().catch(function(){return{}});throw new Error(e.detail||('上传失败 ('+res.status+')'))}
+return res.json();
+}catch(e){
+clearTimeout(timeoutId);
+if(e.name==='AbortError')throw new Error('上传超时，请检查网络或换一张较小的图片');
+throw e;
+}
+}
+async function saveProduct(){
+var sku=document.getElementById('afSku').value.trim();if(!sku)sku='TEMU-'+new Date().toISOString().replace(/[-:T]/g,'').slice(0,14)+'-'+Math.random().toString(36).slice(2,8).toUpperCase();
+var name=document.getElementById('afName').value.trim();
+if(!name){toast('请输入产品名称','warning');return}
+var imgUrl=uploadedImgUrl;
+var file=document.getElementById('afFile').files[0];
+if(file&&!imgUrl){try{toast('图片上传中...','info');var cf=file.size>500*1024?await compressImage(file,1280,0.8):file;var ur=await uploadImage(cf);imgUrl=ur.url;uploadedImgUrl=imgUrl}catch(e){toast(e.message,'error');return}}
+try{
+var owner=document.getElementById('afOwner').value.trim();
+if(!owner){toast('请输入负责人姓名','warning');return}
+if(currentUser&&currentUser.role!=='admin'){
+var allowed=[currentUser.username,currentUser.display_name].filter(Boolean);
+if(allowed.indexOf(owner)===-1){toast('负责人只能填写自己的用户名或真实姓名','warning');return}
+}
+var res=await api('/api/products',{method:'POST',body:JSON.stringify({sku:sku,name:name,category:document.getElementById('afCat').value.trim(),owner_name:owner,priority:document.getElementById('afPri').value,image_url:imgUrl,remark:document.getElementById('afRemark').value.trim()})});
+closeModal();toast('产品创建成功');
+navigate(currentPage);
+}catch(e){toast(e.message,'error')}
+}
+
+// ===== 产品详情 =====
+async function openProductDetail(id){
+closeModal();
+try{
+var p=await api('/api/products/'+id);
+var tags=[];try{tags=await api('/api/products/'+id+'/tags')}catch(e){}
+var stdone=function(sk){var ci=STAGES.findIndex(function(x){return x.key===p.current_stage});var si=STAGES.findIndex(function(x){return x.key===sk});if(si<ci)return true;if(si===ci&&p.stage_status==='completed')return true;return false};
+var sclass=function(sk){var ci=STAGES.findIndex(function(x){return x.key===p.current_stage});var si=STAGES.findIndex(function(x){return x.key===sk});if(si<ci)return' done';if(si===ci)return' now';return''};
+var stages='<div class="stages">';
+STAGES.forEach(function(s,i){if(i>0)stages+='<div class="sline'+(stdone(s.key)?' done':'')+'"></div>';stages+='<div class="sdot'+sclass(s.key)+'" title="'+s.label+'">'+(i+1)+'</div>'});
+stages+='</div>';
+
+var html='<div class="modal-h">产品详情<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div style="display:flex;gap:16px;margin-bottom:14px"><div class="img-thumb" style="width:80px;height:80px;background:#f5f5f5;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0" onclick="openLightbox(\''+esc(p.image_url)+'\')" title="点击放大">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:8px">':'📦')+'</div><div style="flex:1;min-width:0"><h3>'+esc(p.name)+'</h3><div style="color:#667eea;font-size:12px">'+esc(p.sku)+'</div><div style="margin-top:6px"><span class="pri '+priClass(p.priority)+'">'+priLabel(p.priority)+'</span> <span style="font-size:12px;color:#888">阶段: '+esc(p.stage_label||'')+'</span>'+(p.is_failed?' <span style="font-size:12px;background:#ffe0e0;color:#c92a2a;padding:2px 8px;border-radius:4px;font-weight:600">🚫 已终止</span>':'')+'</div>'+(p.is_failed&&p.failure_reason?'<div style="margin-top:8px;font-size:12px;color:#c92a2a;background:#fff5f5;padding:8px 10px;border-radius:6px;line-height:1.4"><strong>终止原因:</strong> '+esc(p.failure_reason)+'</div>':'')+'</div></div>';
+html+=stages;
+html+='<div class="detail-grid"><div><div class="dl">分类</div><div class="dv">'+esc(p.category||'未设置')+'</div></div><div><div class="dl">负责人</div><div class="dv">'+(p.owner_name?'👤 '+esc(p.owner_name):'未分配')+'</div></div><div><div class="dl">供应商</div><div class="dv">'+esc(p.supplier_name||'未分配')+'</div></div><div><div class="dl">供应商报价</div><div class="dv">'+(p.supplier_quote_amount?'¥'+p.supplier_quote_amount:'未报价')+'</div></div><div><div class="dl">平台审核</div><div class="dv">'+(p.platform_review_status==='approved'?'✅ 已通过':p.platform_review_status==='rejected'?'❌ 已驳回':'⏳ 待审核')+'</div></div><div><div class="dl">样品截止日</div><div class="dv">'+esc(p.sample_due_date||'未设置')+'</div></div><div><div class="dl">首单数量</div><div class="dv">'+(p.first_order_qty||'未设置')+'</div></div></div>';
+// 安排供应商阶段未设置供应商时提示
+if(p.current_stage==='supplier_assignment'&&!p.supplier_id){
+html+='<div style="background:#fff3e0;border:1px solid #ff9800;border-radius:8px;padding:12px 16px;margin-top:12px;display:flex;align-items:center;justify-content:space-between">';
+html+='<div><strong style="color:#e65100">⚠️ 尚未安排供应商</strong><br><span style="font-size:12px;color:#666">请点击下方「2. 安排供应商」按钮选择供应商</span></div>';
+html+='</div>';
+}
+html+='<div class="dl" style="margin-top:12px">备注</div><div class="dv">'+esc(p.remark||'无')+'</div>';
+// 标签
+html+='<div class="dl" style="margin-top:8px">标签</div><div class="tag-list" id="detailTags">';
+tags.forEach(function(t){html+='<span class="tag-item">'+esc(t)+'<span class="tag-remove" onclick="event.stopPropagation();removeTagFromDetail('+p.id+',\''+esc(t)+'\')">&times;</span></span>'});
+html+='<span class="tag-add" onclick="event.stopPropagation();addTagToDetail('+p.id+')">+ 添加</span></div>';
+
+var ci=STAGES.findIndex(function(x){return x.key===p.current_stage});
+var isCompleted=p.stage_status==='completed';
+var isLast=ci===STAGES.length-1;
+html+='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #eee"><div class="dl" style="margin-bottom:6px">⚡ 推进阶段</div>';
+if(p.is_failed){
+  html+='<div style="background:#fff5f5;border:1px solid #e03131;border-radius:8px;padding:12px 16px;text-align:center">';
+  html+='<div style="font-size:18px;margin-bottom:4px">🚫</div>';
+  html+='<strong style="color:#c92a2a">该产品已终止</strong>';
+  html+='<div style="font-size:12px;color:#666;margin-top:4px">终止阶段: '+esc(p.stage_label||'')+'</div>';
+  html+='</div>';
+}else{
+  html+='<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">';
+  STAGES.forEach(function(s,i){
+  var label=s.label;
+  var cls='btn-outline';
+  var extra='';
+  var style='font-size:13px;padding:8px 12px';
+  if(i<ci||(i===ci&&isCompleted)){cls='btn-success';extra=' ✓完成'}
+  else if(i===ci&&!isCompleted){cls='btn-primary';extra=' ⏳进行中';style='font-size:15px;padding:14px 16px'}
+  else if(i===ci+1&&isCompleted){cls='btn-primary';extra=' ▶ 推进';style='font-size:15px;padding:14px 16px'}
+  if(i>ci+1&&!isCompleted||i>ci&&isCompleted)cls='btn-outline';
+  html+='<button class="btn btn-sm '+cls+'" onclick="openStageUpdate('+p.id+',\''+s.key+'\','+(p.supplier_id||'')+')" style="'+style+'">'+(i+1)+'. '+label+extra+'</button>';
+  });
+  html+='</div>';
+  // 当前阶段已完成 → 显示突出的一键推进按钮
+  if(isCompleted&&!isLast){
+  var ns=STAGES[ci+1];
+  html+='<div style="background:#e8f5e9;border:1px solid #66bb6a;border-radius:8px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-top:8px">';
+  html+='<div><strong style="color:#2e7d32">✅ 当前阶段已完成</strong><br><span style="font-size:12px;color:#666">下一步: '+ns.label+'</span></div>';
+  html+='<button class="btn btn-success" onclick="advanceStage('+p.id+',\''+ns.key+'\')" style="font-size:14px;padding:10px 20px">▶ 推进到 '+ns.label+'</button>';
+  html+='</div>';
+  }
+  // 全部阶段已完成 → 显示归档提示
+  if(isLast&&isCompleted){
+  html+='<div style="background:#e8f5e9;border:1px solid #66bb6a;border-radius:8px;padding:14px 16px;margin-top:8px;text-align:center">';
+  html+='<div style="font-size:18px;margin-bottom:4px">🎉</div>';
+  html+='<strong style="color:#2e7d32">✅ 全部流程已完成</strong>';
+  html+='<div style="font-size:12px;color:#666;margin-top:4px">该产品已完成所有阶段，可归档移出看板</div>';
+  html+='</div>';
+  }
+}
+html+='</div>';
+
+html+='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #eee"><div class="dl" style="margin-bottom:6px">操作记录</div><div class="audit-log-body">';
+if(p.stage_history&&p.stage_history.length>0){p.stage_history.forEach(function(h){var statusText={completed:'已完成',in_progress:'进行中',pending:'待处理',failed:'已终止',revived:'已恢复'}[h.status]||h.status;html+='<div style="padding:8px 0;border-bottom:1px solid #f5f5f5"><span class="pri n">'+stageLabel(h.stage)+'</span> <span style="font-size:12px;color:#666">'+statusText+'</span><span style="font-size:11px;color:#bbb;margin-left:8px">'+(h.created_at||'').substring(0,16)+'</span>'+(h.remark?'<div style="font-size:11px;color:#999">'+esc(h.remark)+'</div>':'')+'</div>'})}else{html+='<div style="color:#ccc;text-align:center;padding:12px">暂无记录</div>'}
+html+='</div></div>';
+var isOwner=currentUser&&(currentUser.role==='admin'||p.created_by===currentUser.id);
+html+='</div><div class="form-actions">'+(isOwner&&p.is_failed?'<button class="btn btn-success btn-sm" onclick="reviveProduct('+p.id+')">↩ 恢复推进</button>':'')+(isOwner&&p.archived?'<button class="btn btn-success btn-sm" onclick="unarchiveProduct('+p.id+')">↩ 取消归档</button>':'')+(isOwner&&isLast&&isCompleted&&!p.archived&&!p.is_failed?'<button class="btn btn-success btn-sm" onclick="archiveProduct('+p.id+')">🏁 归档完成</button>':'')+(isOwner&&!p.is_failed&&!p.archived?'<button class="btn btn-outline btn-sm" onclick="openFailProduct('+p.id+')">🚫 标记终止</button>':'')+(isOwner?'<button class="btn btn-outline btn-sm" onclick="openEditProduct('+p.id+')">✏️ 编辑产品</button>':'')+(currentUser&&currentUser.role==='admin'?'<button class="btn btn-danger btn-sm" onclick="deleteProduct('+p.id+')">删除产品</button>':'')+'<button class="btn btn-outline" onclick="closeModal()">关闭</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+
+// ===== 阶段更新 =====
+function openStageUpdate(pid,stage,supplierId){
+if(suppliers.length===0){loadSuppliers().then(function(){openStageUpdate(pid,stage,supplierId)});return}
+var html='<div class="modal-h">更新阶段 - '+stageLabel(stage)+'<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div class="form-row single"><div class="form-item"><label>状态</label><select id="suStatus"><option value="in_progress">进行中</option><option value="completed">已完成</option></select></div></div>';
+// 安排供应商阶段必须选择供应商
+if(stage==='supplier_assignment'){
+var opt='';suppliers.forEach(function(s){opt+='<option value="'+s.id+'"'+(supplierId&&supplierId==s.id?' selected':'')+'>'+esc(s.name)+'</option>'});
+html+='<div class="form-row single"><div class="form-item"><label>供应商 *</label><select id="suSupplier"><option value="">请选择供应商</option>'+opt+'</select></div></div>';
+}
+// 供应商报价阶段录入报价金额和样品截止日
+if(stage==='sample_time'){
+html+='<div class="form-row single"><div class="form-item"><label>供应商报价金额 (¥)</label><input id="suQuoteAmount" type="number" min="0" step="0.01" placeholder="请输入报价金额"></div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>样品截止日</label><input id="suSampleDue" type="date"></div></div>';
+}
+// 平台审核阶段可填写审核结果和驳回原因
+if(stage==='platform_review'){
+html+='<div class="form-row single"><div class="form-item"><label>审核结果</label><select id="suReviewStatus"><option value="pending">待审核</option><option value="approved">审核通过</option><option value="rejected">审核不通过</option></select></div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>驳回/审核备注</label><textarea id="suReviewRemark" rows="2" placeholder="填写驳回原因或审核备注"></textarea></div></div>';
+}
+// 首单备货阶段可填写备货数量和截止日期
+if(stage==='first_order'){
+html+='<div class="form-row"><div class="form-item"><label>首单备货数量</label><input id="suFoQty" type="number" min="1" placeholder="请输入备货数量"></div><div class="form-item"><label>备货截止日</label><input id="suFoDue" type="date"></div></div>';
+}
+html+='<div class="form-row single"><div class="form-item"><label>备注</label><textarea id="suRemark" rows="2" placeholder="操作备注(可选)"></textarea></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveStageUpdate('+pid+',\''+stage+'\')">确认</button></div></div>';
+showModal(html);
+}
+// 一键推进到下一阶段
+async function advanceStage(pid,nextStage){
+try{await api('/api/products/'+pid+'/stage',{method:'PUT',body:JSON.stringify({stage:nextStage,status:'in_progress',remark:'自动推进至'+stageLabel(nextStage)})});closeModal();toast('已推进到 '+stageLabel(nextStage));navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+async function saveStageUpdate(pid,stage){
+var status=document.getElementById('suStatus').value;
+var body={stage:stage,status:status,remark:document.getElementById('suRemark').value.trim()};
+if(stage==='supplier_assignment'){
+var sid=document.getElementById('suSupplier').value;
+if(!sid){toast('请选择供应商','warning');return}
+body.supplier_id=sid;
+}
+if(stage==='sample_time'){
+var amt=document.getElementById('suQuoteAmount').value.trim();
+if(!amt){toast('请输入供应商报价金额','warning');return}
+if(isNaN(parseFloat(amt))||parseFloat(amt)<0){toast('报价金额必须是非负数','warning');return}
+body.supplier_quote_amount=parseFloat(amt);
+var sdd=document.getElementById('suSampleDue').value;
+if(sdd)body.sample_due_date=sdd;
+}
+if(stage==='platform_review'){
+body.platform_review_status=document.getElementById('suReviewStatus').value;
+body.platform_review_remark=document.getElementById('suReviewRemark').value.trim();
+}
+if(stage==='first_order'){
+var foQty=document.getElementById('suFoQty').value.trim();
+if(foQty){var qty=parseInt(foQty);if(isNaN(qty)||qty<1){toast('备货数量必须大于0','warning');return}body.first_order_qty=qty}
+var foDue=document.getElementById('suFoDue').value;
+if(foDue)body.first_order_due_date=foDue;
+}
+try{await api('/api/products/'+pid+'/stage',{method:'PUT',body:JSON.stringify(body)});closeModal();toast('阶段已更新');navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+async function deleteProduct(id){if(!confirm('确定要删除这个产品吗？将移到回收站，30天内可恢复。'))return;try{await api('/api/products/'+id,{method:'DELETE'});closeModal();toast('产品已移到回收站');navigate(currentPage)}catch(e){toast(e.message,'error')}}
+// ===== 编辑产品 =====
+var editImgUrl='';
+async function openEditProduct(id){
+editImgUrl='';
+try{
+var p=await api('/api/products/'+id);
+var isAdmin=currentUser&&currentUser.role==='admin';
+var ownerPlaceholder=isAdmin?'请输入负责人姓名':'仅可填写自己的用户名或真实姓名';
+var ownerHint=isAdmin?'':'<div style="font-size:11px;color:#888;margin-top:4px">非管理员只能填写：'+esc(currentUser.username)+' / '+esc(currentUser.display_name||currentUser.username)+'</div>';
+var html='<div class="modal-h">编辑产品<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div class="form-row"><div class="form-item"><label>SKU</label><input value="'+esc(p.sku)+'" disabled style="background:#f5f5f5"></div><div class="form-item"><label>优先级</label><select id="efPri"><option value="normal"'+(p.priority==='normal'?' selected':'')+'>中</option><option value="high"'+(p.priority==='high'?' selected':'')+'>高</option><option value="low"'+(p.priority==='low'?' selected':'')+'>低</option></select></div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>产品名称 *</label><input id="efName" value="'+esc(p.name)+'"></div></div>';
+html+='<div class="form-row"><div class="form-item"><label>分类</label><input id="efCat" value="'+esc(p.category||'')+'"></div><div class="form-item"><label>负责人 *</label><input id="efOwner" value="'+esc(p.owner_name||'')+'" placeholder="'+ownerPlaceholder+'">'+ownerHint+'</div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>产品图片</label><div class="upload-zone" id="efUploadZone" onclick="document.getElementById(\'efFile\').click()" ondragover="handleDragOver(event)" ondragenter="handleDragEnter(event)" ondragleave="handleDragLeave(event)" ondrop="handleDropEf(event)">'+(p.image_url?'<img src="'+esc(p.image_url)+'" style="position:absolute;width:100%;height:100%;object-fit:cover;pointer-events:none"><div class="txt" style="background:rgba(0,0,0,.5);color:#fff;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s"><span style="display:block;font-size:26px;margin-bottom:4px">📷</span>点击更换图片</div>':'<div class="txt"><span>📷</span>点击或拖拽图片到此处</div>')+'</div><input type="file" id="efFile" accept="image/*" style="display:none" onchange="previewEfUpload()"></div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>备注</label><textarea id="efRemark" rows="2">'+esc(p.remark||'')+'</textarea></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveEditProduct('+id+',\''+esc(p.image_url||'')+'\')">保存</button></div></div>';
+showModal(html);
+}catch(e){toast(e.message,'error')}
+}
+function previewEfUpload(){
+var file=document.getElementById('efFile').files[0];if(!file)return;
+var reader=new FileReader();
+reader.onload=function(e){var zone=document.getElementById('efUploadZone');zone.classList.add('has-img');var img=zone.querySelector('img');if(img){img.src=e.target.result}else{zone.innerHTML='<img src="'+e.target.result+'"><div class="txt" style="background:rgba(0,0,0,.5);color:#fff;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s"><span style="display:block;font-size:26px;margin-bottom:4px">📷</span>点击更换图片</div>'}};
+reader.readAsDataURL(file);
+}
+function handleDropEf(e){e.preventDefault();e.stopPropagation();dragCounter=0;document.getElementById('efUploadZone').classList.remove('drag-over');var files=e.dataTransfer.files;if(files.length>0){document.getElementById('efFile').files=files;previewEfUpload()}}
+async function saveEditProduct(id,oldImgUrl){
+var name=document.getElementById('efName').value.trim();
+if(!name){toast('请输入产品名称','warning');return}
+var owner=document.getElementById('efOwner').value.trim();if(!owner){toast('请输入负责人姓名','warning');return}
+if(currentUser&&currentUser.role!=='admin'){
+var allowed=[currentUser.username,currentUser.display_name].filter(Boolean);
+if(allowed.indexOf(owner)===-1){toast('负责人只能填写自己的用户名或真实姓名','warning');return}
+}
+var imgUrl=oldImgUrl;
+var file=document.getElementById('efFile').files[0];
+if(file){try{toast('图片上传中...','info');var cf=file.size>500*1024?await compressImage(file,1280,0.8):file;var ur=await uploadImage(cf);imgUrl=ur.url}catch(e){toast(e.message,'error');return}}
+var body={name:name,category:document.getElementById('efCat').value.trim(),owner_name:owner,priority:document.getElementById('efPri').value,image_url:imgUrl,remark:document.getElementById('efRemark').value.trim()};
+try{await api('/api/products/'+id,{method:'PUT',body:JSON.stringify(body)});closeModal();toast('产品已更新');navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+async function archiveProduct(id){try{await api('/api/products/'+id+'/archive',{method:'PUT'});closeModal();toast('产品已归档');navigate(currentPage)}catch(e){toast(e.message,'error')}}
+async function unarchiveProduct(id){try{await api('/api/products/'+id+'/unarchive',{method:'PUT'});closeModal();toast('产品已取消归档');navigate(currentPage)}catch(e){toast(e.message,'error')}}
+function openFailProduct(id){
+var html='<div class="modal-h">🚫 标记阶段终止<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div style="background:#fff5f5;border:1px solid #e03131;border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:#c92a2a">终止后该产品将移入「已终止」列，不再参与阶段推进和预警统计。</div>';
+html+='<div class="form-row single"><div class="form-item"><label>终止原因 *</label><textarea id="failReason" rows="3" placeholder="例如：审款不通过 / 供应商无法生产 / 报价过高 / 样品不合格"></textarea></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-danger" onclick="doFailProduct('+id+')">确认终止</button></div></div>';
+showModal(html);
+}
+async function doFailProduct(id){
+var reason=document.getElementById('failReason').value.trim();
+if(!reason){toast('请填写终止原因','warning');return}
+try{await api('/api/products/'+id+'/fail',{method:'POST',body:JSON.stringify({reason:reason})});closeModal();toast('产品已标记为终止');navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+async function reviveProduct(id){try{await api('/api/products/'+id+'/revive',{method:'POST'});closeModal();toast('产品已恢复，可继续推进');navigate(currentPage)}catch(e){toast(e.message,'error')}}
+
+// ===== 供应商编辑 =====
+async function openSupplierEdit(id){
+var s={name:'',contact_person:'',phone:'',email:'',address:'',remark:''};
+if(id){try{s=await api('/api/suppliers/'+id)}catch(e){}}
+var html='<div class="modal-h">'+(id?'编辑供应商':'新增供应商')+'<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div class="form-row single"><div class="form-item"><label>名称 *</label><input id="supName" value="'+esc(s.name)+'"></div></div>';
+html+='<div class="form-row"><div class="form-item"><label>联系人</label><input id="supContact" value="'+esc(s.contact_person||'')+'"></div><div class="form-item"><label>电话</label><input id="supPhone" value="'+esc(s.phone||'')+'"></div></div>';
+html+='<div class="form-row"><div class="form-item"><label>邮箱</label><input id="supEmail" value="'+esc(s.email||'')+'"></div><div class="form-item"><label>地址</label><input id="supAddr" value="'+esc(s.address||'')+'"></div></div>';
+html+='<div class="form-row single"><div class="form-item"><label>备注</label><textarea id="supRemark" rows="2">'+esc(s.remark||'')+'</textarea></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveSupplier('+(id||0)+')">保存</button></div></div>';
+showModal(html);
+}
+async function saveSupplier(id){
+var d={name:document.getElementById('supName').value.trim(),contact_person:document.getElementById('supContact').value.trim(),phone:document.getElementById('supPhone').value.trim(),email:document.getElementById('supEmail').value.trim(),address:document.getElementById('supAddr').value.trim(),remark:document.getElementById('supRemark').value.trim()};
+if(!d.name){toast('请输入供应商名称','warning');return}
+try{if(id){await api('/api/suppliers/'+id,{method:'PUT',body:JSON.stringify(d)})}else{await api('/api/suppliers',{method:'POST',body:JSON.stringify(d)})}closeModal();toast('供应商已'+(id?'更新':'创建'));navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+async function deleteSupplier(id){
+var name='';
+var s=suppliers.find(function(x){return x.id===id});
+if(s)name=s.name;
+if(!confirm('确定要删除供应商「'+esc(name||'')+'」吗？\n\n如果该供应商已被产品使用，则无法删除。'))return;
+try{await api('/api/suppliers/'+id,{method:'DELETE'});toast('供应商已删除');navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+
+// ===== 操作日志 =====
+var auditPage=1;
+async function renderAuditLogs(){
+var html='<div class="table-page"><div class="page-h"><h2>📝 操作日志</h2><div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm" onclick="exportAuditLogs()">📥 导出日志</button></div></div>';
+html+='<div class="card table-card"><div class="search-bar"><input id="auditSearch" placeholder="搜索SKU/产品/操作人"><select id="auditStage" onchange="loadAuditLogs(1)"><option value="">全部阶段</option>';STAGES.forEach(function(s){html+='<option value="'+s.key+'">'+s.label+'</option>'});html+='</select><input id="auditDateFrom" type="date" placeholder="开始日期"><input id="auditDateTo" type="date" placeholder="结束日期"><button class="btn btn-sm" style="background:#667eea;color:#fff;width:auto" onclick="loadAuditLogs(1)">🔍 搜索</button></div><div class="table-scroll-body"><div id="auditTable"></div></div><div id="auditPager" class="pagination"></div></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+loadAuditLogs(1);
+}
+async function loadAuditLogs(page){auditPage=page;
+var q=new URLSearchParams({page:page,page_size:50});
+var sr=document.getElementById('auditSearch');if(sr&&sr.value)q.set('search',sr.value);
+var stg=document.getElementById('auditStage');if(stg&&stg.value)q.set('stage',stg.value);
+var df=document.getElementById('auditDateFrom');if(df&&df.value)q.set('date_from',df.value);
+var dt=document.getElementById('auditDateTo');if(dt&&dt.value)q.set('date_to',dt.value);
+var r=await api('/api/audit/logs?'+q.toString());
+var html='<table><tr><th>时间</th><th>产品SKU</th><th>产品名</th><th>阶段</th><th>状态</th><th>操作人</th><th>备注</th></tr>';
+r.items.forEach(function(l){html+='<tr onclick="openProductDetail('+l.product_id+')"><td style="font-size:11px;color:#999;white-space:nowrap">'+(l.created_at||'').substring(0,16)+'</td><td>'+esc(l.sku||'已删除')+'</td><td>'+esc(l.product_name||'已删除')+'</td><td>'+esc(l.stage_label||l.stage)+'</td><td>'+(l.status==='completed'?'✅ 已完成':l.status==='in_progress'?'⏳ 进行中':l.status)+'</td><td>'+esc(l.operator_name||'-')+'</td><td style="font-size:11px;color:#888">'+esc(l.remark||'')+'</td></tr>'});
+if(r.items.length===0)html+='<tr><td colspan="7" style="text-align:center;color:#ccc;padding:20px">暂无记录</td></tr>';
+html+='</table>';
+document.getElementById('auditTable').innerHTML=html;
+var tp=Math.ceil(r.total/r.page_size);
+var ph='<span>共 '+r.total+' 条</span>';
+if(tp>1){ph+='<button '+(page<=1?'disabled':'')+' onclick="loadAuditLogs('+(page-1)+')">上一页</button>';ph+='<span>'+page+'/'+tp+'</span>';ph+='<button '+(page>=tp?'disabled':'')+' onclick="loadAuditLogs('+(page+1)+')">下一页</button>'}
+document.getElementById('auditPager').innerHTML=ph;
+}
+async function exportAuditLogs(){
+try{var res=await fetch(API+'/api/audit/logs/export',{headers:{'Authorization':'Bearer '+token}});
+if(!res.ok){toast('导出失败','error');return}
+var blob=await res.blob();var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='操作日志_'+new Date().toISOString().slice(0,10)+'.xlsx';a.click();URL.revokeObjectURL(a.href);toast('导出成功')}catch(e){toast('导出失败: '+e.message,'error')}
+}
+
+// ===== 新增用户 =====
+function openAddUser(){
+var html='<div class="modal-h">新增用户<button class="modal-close" onclick="closeModal()">&times;</button></div><div class="modal-b">';
+html+='<div class="form-row"><div class="form-item"><label>用户名 *</label><input id="newUsername" placeholder="登录账号"></div><div class="form-item"><label>真实姓名 *</label><input id="newDisplayName" placeholder="如: 张三"></div></div>';
+html+='<div class="form-row"><div class="form-item"><label>密码 *</label><input id="newPassword" type="password"></div><div class="form-item"><label>角色</label><select id="newRole"><option value="user">用户</option><option value="admin">管理员</option></select></div></div>';
+html+='<div class="form-actions"><button class="btn btn-outline" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveUser()">创建</button></div></div>';
+showModal(html);
+}
+async function saveUser(){
+var d={username:document.getElementById('newUsername').value.trim(),display_name:document.getElementById('newDisplayName').value.trim(),password:document.getElementById('newPassword').value,role:document.getElementById('newRole').value};
+if(!d.username||!d.password||!d.display_name){toast('请填写完整信息','warning');return}
+try{await api('/api/auth/register',{method:'POST',body:JSON.stringify(d)});closeModal();toast('用户已创建');navigate(currentPage)}catch(e){toast(e.message,'error')}
+}
+
+// ===== 模态框 =====
+function showModal(html){
+var m=document.getElementById('modalOverlay');if(!m){m=document.createElement('div');m.id='modalOverlay';m.className='modal-overlay';m.innerHTML='<div class="modal" id="modalBox"></div>';document.body.appendChild(m);m.onclick=function(e){if(e.target===m)closeModal()}}
+document.getElementById('modalBox').innerHTML=html;m.classList.add('show')
+}
+function closeModal(){var m=document.getElementById('modalOverlay');if(m)m.classList.remove('show')}
+
+// ===== 图片放大查看 =====
+function openLightbox(url){
+if(!url)return;
+var lb=document.getElementById('lightbox');
+if(!lb){lb=document.createElement('div');lb.id='lightbox';lb.className='lightbox';lb.innerHTML='<span class="close">&times;</span><img src="" alt="产品图片">';document.body.appendChild(lb);lb.onclick=function(e){if(e.target===lb||e.target.className==='close')closeLightbox()}}
+lb.querySelector('img').src=url;
+lb.classList.add('show')
+}
+function closeLightbox(){var lb=document.getElementById('lightbox');if(lb)lb.classList.remove('show')}
+
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLightbox()});
+
+function esc(s){if(!s)return'';var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+// ===== 标签系统 =====
+async function addTagToDetail(pid){
+var tag=prompt('请输入标签名（如: 爆款、新款、热销）');if(!tag||!tag.trim())return;
+tag=tag.trim();
+try{var tags=await api('/api/products/'+pid+'/tags');tags.push(tag);await api('/api/products/'+pid+'/tags',{method:'PUT',body:JSON.stringify({tags:tags})});closeModal();openProductDetail(pid);toast('标签已添加')}catch(e){toast(e.message,'error')}
+}
+async function removeTagFromDetail(pid,tag){
+try{var tags=await api('/api/products/'+pid+'/tags');tags=tags.filter(function(t){return t!==tag});await api('/api/products/'+pid+'/tags',{method:'PUT',body:JSON.stringify({tags:tags})});closeModal();openProductDetail(pid);toast('标签已移除')}catch(e){toast(e.message,'error')}
+}
+
+// ===== 回收站 =====
+async function renderTrash(){
+var html='<div class="table-page"><div class="page-h"><h2>🗑 回收站</h2><div style="display:flex;gap:8px">'+(currentUser&&currentUser.role==='admin'?'<button class="btn btn-danger btn-sm" onclick="doEmptyTrash()">⚠️ 清空回收站</button>':'')+'</div></div>';
+try{
+var items=await api('/api/products/trash');
+if(items.length>0)html+='<div class="trash-warning">📦 回收站中有 '+items.length+' 个产品，删除后30天内可恢复，超期将被自动清理</div>';
+html+='<div class="card table-card"><div class="table-scroll-body"><table><tr><th>SKU</th><th>产品名称</th><th>删除时间</th><th>操作</th></tr>';
+items.forEach(function(p){html+='<tr><td>'+esc(p.sku)+'</td><td>'+esc(p.name)+'</td><td style="font-size:11px;color:#999">'+esc((p.deleted_at||'').substring(0,16))+'</td><td><button class="btn btn-outline btn-sm" onclick="restoreProduct('+p.id+')">🔄 恢复</button> '+(currentUser&&currentUser.role==='admin'?'<button class="btn btn-danger btn-sm" onclick="purgeProduct('+p.id+')">🗑 彻底删除</button>':'')+'</td></tr>'});
+if(items.length===0)html+='<tr><td colspan="4" style="text-align:center;color:#ccc;padding:20px">回收站为空</td></tr>';
+html+='</table></div></div>';
+}catch(e){html+='<div class="card table-card"><div class="table-scroll-body"><div style="text-align:center;color:#ccc;padding:20px">加载失败: '+esc(e.message)+'</div></div></div>'}
+html+='</div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+async function restoreProduct(pid){
+try{await api('/api/products/'+pid+'/restore',{method:'PUT'});toast('产品已恢复');renderTrash()}catch(e){toast(e.message,'error')}
+}
+async function purgeProduct(pid){
+if(!confirm('此操作不可恢复！确定要彻底删除？'))return;
+try{await api('/api/products/'+pid+'/purge',{method:'DELETE'});toast('已彻底删除');renderTrash()}catch(e){toast(e.message,'error')}
+}
+async function doEmptyTrash(){
+if(!confirm('此操作将清空回收站中所有产品，不可恢复！确定？'))return;
+try{await api('/api/products/trash/empty',{method:'DELETE'});toast('回收站已清空');renderTrash()}catch(e){toast(e.message,'error')}
+}
+
+// ===== 数据分析 =====
+async function renderAnalytics(){
+var dur=[];try{dur=await api('/api/dashboard/stage_duration')}catch(e){}
+var wl=[];try{wl=await api('/api/dashboard/owner_workload')}catch(e){}
+var cr=[];try{cr=await api('/api/dashboard/cycle_report')}catch(e){}
+var html='<div class="page-h"><h2>📈 数据分析</h2></div>';
+// 阶段耗时
+html+='<div class="card"><h3>⏱ 各阶段平均耗时</h3><div style="overflow-x:auto"><table><tr><th>阶段</th><th>完成次数</th><th>平均耗时(小时)</th><th>平均耗时(天)</th></tr>';
+dur.forEach(function(d){html+='<tr><td><span class="stage-badge">'+esc(d.stage_label)+'</span></td><td>'+d.count+'</td><td>'+(d.avg_hours||0)+'h</td><td>'+(d.avg_days||0)+'天</td></tr>'});
+if(dur.length===0)html+='<tr><td colspan="4" style="text-align:center;color:#ccc">暂无数据</td></tr>';
+html+='</table></div></div>';
+// 负责人工作量
+html+='<div class="card" style="margin-top:14px"><h3>👥 负责人工作量统计</h3><div style="overflow-x:auto"><table><tr><th>负责人</th><th>总产品数</th><th>各阶段分布</th></tr>';
+wl.forEach(function(w){var stageInfo='';if(w.stages){var ks=Object.keys(w.stages);ks.forEach(function(k){var parts=k.split(':');stageInfo+='<span class="stage-badge" style="margin-right:4px">'+esc(stageLabel(parts[0]))+'</span> x'+w.stages[k]+' '})}html+='<tr><td>👤 '+esc(w.owner_name)+'</td><td><strong>'+w.total+'</strong></td><td>'+stageInfo+'</td></tr>'});
+if(wl.length===0)html+='<tr><td colspan="3" style="text-align:center;color:#ccc">暂无数据</td></tr>';
+html+='</table></div></div>';
+// 产品周期报表
+html+='<div class="card" style="margin-top:14px"><h3>📅 产品周期时长报表（已完成归档）</h3><div style="overflow-x:auto"><table><tr><th>SKU</th><th>产品名称</th><th>负责人</th><th>总耗时</th><th>里程碑</th></tr>';
+cr.forEach(function(c){var mls='';if(c.milestones){c.milestones.forEach(function(m){mls+='<span class="stage-badge" style="margin-right:3px;font-size:10px">'+esc(m.stage)+'</span><span style="font-size:10px;margin-right:6px;color:#888">'+esc(m.date||'?')+'</span>'})}html+='<tr><td>'+esc(c.sku)+'</td><td>'+esc(c.name)+'</td><td>'+esc(c.owner_name||'-')+'</td><td>'+(c.total_days?c.total_days+'天':'?')+'</td><td>'+mls+'</td></tr>'});
+if(cr.length===0)html+='<tr><td colspan="5" style="text-align:center;color:#ccc">暂无已完成归档的产品</td></tr>';
+html+='</table></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+
+// ===== 系统管理 =====
+async function renderSettings(){
+var html='<div class="page-h"><h2>⚙ 系统管理</h2></div>';
+html+='<div class="card"><h3>💾 数据库备份</h3>';
+html+='<div class="setting-card"><div class="info"><h4>手动备份</h4><p>将数据库备份到 backups/ 目录，保留最近30个</p></div><button class="btn btn-primary" onclick="doBackup()" style="width:auto">立即备份</button></div>';
+try{var bl=await api('/api/backup/list');if(bl.length>0){
+html+='<div class="info" style="margin-top:12px"><p>已有 '+bl.length+' 个备份：</p></div><table><tr><th>文件名</th><th>大小</th><th>日期</th></tr>';
+bl.forEach(function(b){var sz=b.size||0;html+='<tr><td>'+esc(b.name)+'</td><td>'+(sz/1024).toFixed(1)+' KB</td><td>'+esc(b.date)+'</td></tr>'});
+html+='</table>';
+}}catch(e){}
+html+='</div>';
+html+='<div class="card" style="margin-top:14px"><h3>🎨 界面设置</h3><div class="setting-card"><div class="info"><h4>暗黑模式</h4><p>切换深色/浅色主题</p></div><button class="btn btn-outline" onclick="document.getElementById(\'darkToggle\').click()" style="width:auto">切换主题</button></div></div>';
+html+='<div class="card" style="margin-top:14px"><h3>📖 快捷操作</h3><div class="setting-card"><div class="info"><h4>导出所有产品</h4><p>导出完整产品列表Excel</p></div><button class="btn btn-outline" onclick="exportAllProducts()" style="width:auto">导出</button></div><div class="setting-card"><div class="info"><h4>导出操作日志</h4><p>导出所有操作日志Excel</p></div><button class="btn btn-outline" onclick="exportAuditLogs()" style="width:auto">导出</button></div></div>';
+document.getElementById('mainContent').innerHTML=html;
+}
+async function doBackup(){
+try{var r=await api('/api/backup',{method:'POST'});toast(r.message)}catch(e){toast(e.message,'error')}
+}
+async function exportAllProducts(){
+try{var res=await fetch(API+'/api/products/export?archived=all',{headers:{'Authorization':'Bearer '+token}});
+if(!res.ok){toast('导出失败','error');return}
+var blob=await res.blob();var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download='全部产品_'+new Date().toISOString().slice(0,10)+'.xlsx';a.click();URL.revokeObjectURL(a.href);toast('导出成功')}catch(e){toast('导出失败: '+e.message,'error')}
+}
+
+// 回车登录
+document.getElementById('loginPass').onkeydown=function(e){if(e.key==='Enter')document.getElementById('loginBtn').click()};
+</script>
+</body>
+</html>
